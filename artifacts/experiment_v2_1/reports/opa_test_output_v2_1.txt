@@ -1,0 +1,73 @@
+EXIT: 0
+
+D:\DigitalTwinResearch\policies\response_v2_test.rego:28:
+data.dtsec.authz_v2_test.test_v2_default_deny_empty: PASS (627.5µs)
+
+D:\DigitalTwinResearch\policies\response_test.rego:17:
+data.dtsec.authz_test.test_default_deny_empty_input: PASS (1.1903ms)
+D:\DigitalTwinResearch\policies\response_test.rego:81:
+data.dtsec.authz_test.test_deny_unknown_action: PASS (1.5694ms)
+D:\DigitalTwinResearch\policies\response_test.rego:106:
+data.dtsec.authz_test.test_deny_role_mismatch: PASS (6.694ms)
+
+D:\DigitalTwinResearch\policies\response_v2_test.rego:120:
+data.dtsec.authz_v2_test.test_v2_deny_missing_request_digest: PASS (563.6µs)
+
+D:\DigitalTwinResearch\policies\response_test.rego:113:
+data.dtsec.authz_test.test_deny_safety_constraint_violated: PASS (8.512ms)
+D:\DigitalTwinResearch\policies\response_test.rego:90:
+data.dtsec.authz_test.test_deny_tier_mismatch: PASS (5.4431ms)
+
+D:\DigitalTwinResearch\policies\response_v2_test.rego:113:
+data.dtsec.authz_v2_test.test_v2_deny_revoked_agent: PASS (6.4714ms)
+D:\DigitalTwinResearch\policies\response_v2_test.rego:94:
+data.dtsec.authz_v2_test.test_v2_deny_tier4_without_dual_state_check: PASS (7.4841ms)
+
+D:\DigitalTwinResearch\policies\response_test.rego:65:
+data.dtsec.authz_test.test_deny_stale_evidence: PASS (10.3405ms)
+
+D:\DigitalTwinResearch\policies\response_v2_test.rego:32:
+data.dtsec.authz_v2_test.test_v2_allow_tier1_signed_no_human_approval: PASS (10.968ms)
+
+D:\DigitalTwinResearch\policies\response_test.rego:122:
+data.dtsec.authz_test.test_deny_non_simulation_environment: PASS (7.8073ms)
+D:\DigitalTwinResearch\policies\response_test.rego:74:
+data.dtsec.authz_test.test_deny_invalid_integrity_evidence: PASS (12.6845ms)
+D:\DigitalTwinResearch\policies\response_test.rego:131:
+data.dtsec.authz_test.test_deny_missing_fields: PASS (10.1513ms)
+D:\DigitalTwinResearch\policies\response_test.rego:97:
+data.dtsec.authz_test.test_deny_unpermitted_agent: PASS (10.5205ms)
+
+D:\DigitalTwinResearch\policies\response_v2_test.rego:106:
+data.dtsec.authz_v2_test.test_v2_deny_indeterminate_safety_envelope: PASS (11.2136ms)
+
+D:\DigitalTwinResearch\policies\response_test.rego:23:
+data.dtsec.authz_test.test_allow_valid_tier2_gateway_isolation: PASS (14.6975ms)
+D:\DigitalTwinResearch\policies\response_test.rego:47:
+data.dtsec.authz_test.test_deny_tier3_missing_safety_engineer_approval: PASS (12.043ms)
+D:\DigitalTwinResearch\policies\response_test.rego:30:
+data.dtsec.authz_test.test_allow_tier1_without_human_approval: PASS (12.043ms)
+
+D:\DigitalTwinResearch\policies\response_v2_test.rego:40:
+data.dtsec.authz_v2_test.test_v2_deny_tier1_unsigned_evidence: PASS (5.5086ms)
+
+D:\DigitalTwinResearch\policies\response_test.rego:38:
+data.dtsec.authz_test.test_deny_tier2_missing_ot_operator_approval: PASS (13.014ms)
+
+D:\DigitalTwinResearch\policies\response_v2_test.rego:63:
+data.dtsec.authz_v2_test.test_v2_allow_tier3_two_distinct_approvers: PASS (4.7874ms)
+D:\DigitalTwinResearch\policies\response_v2_test.rego:74:
+data.dtsec.authz_v2_test.test_v2_deny_tier4_missing_system_owner: PASS (4.7874ms)
+
+D:\DigitalTwinResearch\policies\response_test.rego:57:
+data.dtsec.authz_test.test_allow_tier3_with_two_person_approval_simulation_only: PASS (4.7874ms)
+
+D:\DigitalTwinResearch\policies\response_v2_test.rego:52:
+data.dtsec.authz_v2_test.test_v2_deny_tier3_same_approver_id_both_roles: PASS (8.9785ms)
+D:\DigitalTwinResearch\policies\response_v2_test.rego:48:
+data.dtsec.authz_v2_test.test_v2_allow_tier2_ot_operator: PASS (7.5939ms)
+D:\DigitalTwinResearch\policies\response_v2_test.rego:82:
+data.dtsec.authz_v2_test.test_v2_allow_tier4_ot_and_system_owner_with_recovery_evidence: PASS (8.1465ms)
+--------------------------------------------------------------------------------
+PASS: 27/27
+

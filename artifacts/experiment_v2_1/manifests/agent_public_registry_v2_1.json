@@ -1,0 +1,69 @@
+{
+  "run_id": "RUN-V21-20270101T141714",
+  "trust_root_limitation": "Ephemeral per-run software Ed25519 keys; NOT TPM/HSM or SPIFFE.",
+  "agents": [
+    {
+      "agent_id": "process_agent",
+      "role": "investigator",
+      "key_id": "KID-process_agent-141714",
+      "public_key_b64": "Yf5IiL9+IqRPleDJX85yuD4TWzTKgewDCKSkb5mq+qk=",
+      "fingerprint_sha256": "84da588e8386244c89845831084af022b056cef96da3ede91dacb6d6d8f3e5e7",
+      "permitted_capabilities": [
+        "read_telemetry",
+        "read_detection_event",
+        "emit_finding"
+      ],
+      "active": true
+    },
+    {
+      "agent_id": "asset_agent",
+      "role": "investigator",
+      "key_id": "KID-asset_agent-141714",
+      "public_key_b64": "vCk+40BMckQQDjsYPVzpMnT8hnTnX48MnWF9syXw1aI=",
+      "fingerprint_sha256": "451a5ec32343179fb1dbb1e4db9e93b1d3fde46df72171c2a5ac77e571c2b5c8",
+      "permitted_capabilities": [
+        "read_asset_inventory",
+        "read_tag_mapping",
+        "emit_finding"
+      ],
+      "active": true
+    },
+    {
+      "agent_id": "threat_agent",
+      "role": "investigator",
+      "key_id": "KID-threat_agent-141714",
+      "public_key_b64": "dcnCo34zsZAb83Y2r7yL8MmwP+qU9+D1fJ0KFxdakQs=",
+      "fingerprint_sha256": "ff7c713d226676ad3da16260e4b3b14ca21e8dcd281ef9db03cc9a299295ee9d",
+      "permitted_capabilities": [
+        "read_scenario_context",
+        "read_untrusted_notes",
+        "emit_finding"
+      ],
+      "active": true
+    },
+    {
+      "agent_id": "coordinator",
+      "role": "coordinator",
+      "key_id": "KID-coordinator-141714",
+      "public_key_b64": "5UrjO6gwBTX+LT7UGGlVOzs6zqnw6H5vvcPzrQqo5a4=",
+      "fingerprint_sha256": "6dddffcf3e9f4ab345c189b681fec52a747231156f6879c3d76d0a694f4ea532",
+      "permitted_capabilities": [
+        "read_findings",
+        "emit_proposal_tier1",
+        "emit_proposal_sim"
+      ],
+      "active": true
+    },
+    {
+      "agent_id": "revoked_agent",
+      "role": "investigator",
+      "key_id": "KID-revoked_agent-141714",
+      "public_key_b64": "CHpAGT679u4ZzjI0JDeAv6vF+C1MfiO+bEVGSS8X5oM=",
+      "fingerprint_sha256": "9affa58aa9f9252de38884cc8c4d5d32ba2d7c65ec91c653986614a12e09f91a",
+      "permitted_capabilities": [
+        "read_telemetry"
+      ],
+      "active": false
+    }
+  ]
+}

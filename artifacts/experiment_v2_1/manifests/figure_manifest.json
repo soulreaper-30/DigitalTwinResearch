@@ -1,0 +1,261 @@
+{
+  "run_id": "RUN-V21-20270101T141714",
+  "generated_at_utc": "2027-01-01T14:17:55.918523+00:00",
+  "figure_count": 9,
+  "formats": [
+    "svg",
+    "pdf",
+    "png (300 DPI)"
+  ],
+  "figures": [
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig1_architecture.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig1_architecture.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig1_architecture.png"
+      },
+      "hashes": {
+        "svg": "f410be9fd11ad505464e5c38f55e0cce305dc2efc8bf154c787041ede5171a38",
+        "pdf": "c1972a75549810675efc0623f5c6bd1a46e4e072e95956c920d52fce35505589",
+        "png": "13eb9a2022f9506ecdda2f7e9d194cebd9e69581c6f0b9bf877f378fcf913bf2"
+      },
+      "dimensions_in": [
+        10.6,
+        5.0
+      ],
+      "figure_id": "fig1_architecture",
+      "caption": "Connected V2.1 five-stage offline SIL lifecycle showing real Stage 2\u21923\u21924 handoff, strict OPA binding, durable SQLite Stage 5 transactions, and out-of-scope HIL/LLM/TPM.",
+      "source_files": [],
+      "run_id": "RUN-V21-20270101T141714",
+      "generation_script": "src/dtsec/v2_1/figures_v2_1.py",
+      "generated_at_utc": "2027-01-01T14:17:55.915526+00:00",
+      "source_hashes": {}
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig2_ctown_overlay.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig2_ctown_overlay.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig2_ctown_overlay.png"
+      },
+      "hashes": {
+        "svg": "281c5af04681f8ce0cbb8a5aa8376c2d2ead0f098ba9c7971d42dc2f07b419bc",
+        "pdf": "2cd29cd14ff457dd662be1a3c2c4c6296ae9f0d058ef9396a9dce2c80996e1d2",
+        "png": "bbde4d7d1ff8bfb631a7cda9b65825aa1bac569439a5d6f0efe22b7a2f694984"
+      },
+      "dimensions_in": [
+        11.2,
+        4.9
+      ],
+      "figure_id": "fig2_ctown_overlay",
+      "caption": "Immutable C-Town hydraulic topology (a) separated from synthetic cyber overlay (b) verified against 240 extended mutation episodes.",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\data\\metadata\\asset_inventory.csv",
+        "D:\\DigitalTwinResearch\\data\\metadata\\network_edges.csv",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\manifests\\cyber_overlay_base_v2_1.json"
+      ],
+      "run_id": "RUN-V21-20270101T141714",
+      "generation_script": "src/dtsec/v2_1/figures_v2_1.py",
+      "generated_at_utc": "2027-01-01T14:17:55.915526+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\data\\metadata\\asset_inventory.csv": "3e2eb6c96be723c7921d2a0b130b6af5f4dc3322526cc9c54b7672606c28655e",
+        "D:\\DigitalTwinResearch\\data\\metadata\\network_edges.csv": "9be99edd6a261c01649e97b677902b3aa3719bfd858665608a8d79927a0e6e49",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\manifests\\cyber_overlay_base_v2_1.json": "eada0cde839b53963d5b74ec21390861c2b808102fa8fe5ae3ddf09354c3b3c5"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig3_batadal_detection.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig3_batadal_detection.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig3_batadal_detection.png"
+      },
+      "hashes": {
+        "svg": "8d028bdce45d860cd032df5c05c2c957823b6bd0b71fb173fe3a20f93e02c41d",
+        "pdf": "e5daf0a06291b75e5583e2fc585589cce5aeb240689163d3ee655cb59bb472d3",
+        "png": "e6009dc5742c3a579c9f52410b9a736315728348e264f55fd51d118297035a36"
+      },
+      "dimensions_in": [
+        10.2,
+        4.1
+      ],
+      "figure_id": "fig3_batadal_detection",
+      "caption": "Real BATADAL held-out test threshold sensitivity using strictly normal-only calibration quantiles (0.95\u20130.995).",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage2_v2_1_threshold_sensitivity.csv"
+      ],
+      "run_id": "RUN-V21-20270101T141714",
+      "generation_script": "src/dtsec/v2_1/figures_v2_1.py",
+      "generated_at_utc": "2027-01-01T14:17:55.916524+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage2_v2_1_threshold_sensitivity.csv": "07d61a1e13160c2363e491c91d00240834ccd48bb85425ab5360db89d419f012"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig4_drift_stress.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig4_drift_stress.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig4_drift_stress.png"
+      },
+      "hashes": {
+        "svg": "21e7d7a70fc7b573aefe6d2f2ac63eeb96e506ac7c14481bf7d2f86c67e18183",
+        "pdf": "d9f295ef5d2d64c505b8f00954d57d7d26d1a92368c8bea531e87365dbc149f3",
+        "png": "5813b16e4c86625759e1ef699b2a92a971c64cd2483569318b9df5497be32ae9"
+      },
+      "dimensions_in": [
+        11.2,
+        4.6
+      ],
+      "figure_id": "fig4_drift_stress",
+      "caption": "30 unique non-overlapping 48h synthetic donor blocks paired across 10 conditions (a) and discrete-safe 3-way PSI drift on real BATADAL (b).",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage2_v2_1_paired_48h_summary.csv",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage2_v2_1_drift_3way_fdr.csv"
+      ],
+      "run_id": "RUN-V21-20270101T141714",
+      "generation_script": "src/dtsec/v2_1/figures_v2_1.py",
+      "generated_at_utc": "2027-01-01T14:17:55.916524+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage2_v2_1_paired_48h_summary.csv": "b1df2ea3d6ea4d9457f17442acb4e2a6106e62898f7f8fef7b41645f74c7c06f",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage2_v2_1_drift_3way_fdr.csv": "28292198b236ae29b422ecbb8cefe99ac5a15ffbec4e3dd09808e460fd2092bb"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig5_m2_attribution.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig5_m2_attribution.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig5_m2_attribution.png"
+      },
+      "hashes": {
+        "svg": "1aef32664efe5f8b91ae1e3e500bbac96aaf9b66f027a0157f40d21bdfeee0dc",
+        "pdf": "0e12e1117ff23a96cca13056be22a8c77dd8b8a35a0826435371c69194b0bd38",
+        "png": "e11ff35019073e5f18c0f400889bb4f5d6705937c38595e40336718b04052661"
+      },
+      "dimensions_in": [
+        8.6,
+        4.3
+      ],
+      "figure_id": "fig5_m2_attribution",
+      "caption": "Leave-one-feature-out median occlusion attribution for the actual M2 seed-42 BATADAL alerts routed into Stage 3.",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage2_v2_1_m2_occlusion_details.csv"
+      ],
+      "run_id": "RUN-V21-20270101T141714",
+      "generation_script": "src/dtsec/v2_1/figures_v2_1.py",
+      "generated_at_utc": "2027-01-01T14:17:55.917525+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage2_v2_1_m2_occlusion_details.csv": "8e3a8da48844fcac47082ff482b7cb1d5b84a76e9fd9b2cacdc3650e94e39e49"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig6_stage3_adversarial.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig6_stage3_adversarial.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig6_stage3_adversarial.png"
+      },
+      "hashes": {
+        "svg": "adde706d3593120e84625e6b4add6bcedbd6755d96632605fc13f9188d1ca229",
+        "pdf": "c1ac13063ffc5c99314764077b91810416ee7f0d2d80227edf51726852979606",
+        "png": "464ad9095697ff93c47bb13b431f71773fc6b5b47516b4d9795b11ddd2f8d7b9"
+      },
+      "dimensions_in": [
+        11.4,
+        4.3
+      ],
+      "figure_id": "fig6_stage3_adversarial",
+      "caption": "Ed25519 capability/identity security checks (a) and honest comparison of co-authored vs. unseen paraphrased/obfuscated heuristic text fixtures (b). Not LLM ASR.",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage3_v2_1_capability_security_checks.csv",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage3_v2_1_corpus_results.csv"
+      ],
+      "run_id": "RUN-V21-20270101T141714",
+      "generation_script": "src/dtsec/v2_1/figures_v2_1.py",
+      "generated_at_utc": "2027-01-01T14:17:55.917525+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage3_v2_1_capability_security_checks.csv": "53caeaa632eb95a698e353f7b3be0478e3a76f033958bf589905a0f81e7ea8cb",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage3_v2_1_corpus_results.csv": "7b75ef374de84ecbce6468cdc9cfbf8e4ae80cd9eafd97c9073ece7c03c4e385"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig7_stage4_ablation.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig7_stage4_ablation.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig7_stage4_ablation.png"
+      },
+      "hashes": {
+        "svg": "6cac0ca7bf982aa4180aaad0971d93fa7f160d2f6476206d661a5d538895d618",
+        "pdf": "d98ddc882f2c06496fce5dc717006422c638eb6992d8da7775f5ed93c389bef2",
+        "png": "d659f5c75e3e094a70a09cf33b463904d3689ec4a8b2f3207d049c6ac806a25d"
+      },
+      "dimensions_in": [
+        11.4,
+        4.4
+      ],
+      "figure_id": "fig7_stage4_ablation",
+      "caption": "Genuine A/B/C/D runtime ablation using real Ed25519 verification (a) and 50-rep latency comparing OPA CLI subprocess vs. resident local OPA HTTP server (b).",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage4_v2_1_ablation_abcd.csv",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage4_v2_1_latency_benchmark.json"
+      ],
+      "run_id": "RUN-V21-20270101T141714",
+      "generation_script": "src/dtsec/v2_1/figures_v2_1.py",
+      "generated_at_utc": "2027-01-01T14:17:55.917525+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage4_v2_1_ablation_abcd.csv": "19e35ad7f4679e5e531d8a4d1f80c3ce72b5c1e8ce38c33fe682ca32d08fef14",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage4_v2_1_latency_benchmark.json": "2fba2b832d306ea172472e20f69cfd69caef48df1b811647ea36cd0b7e138af8"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig8_safety_envelope.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig8_safety_envelope.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig8_safety_envelope.png"
+      },
+      "hashes": {
+        "svg": "194dbef854b07be74e1729fb170d896e0c5139cbe1878c4921b025897ed6dc48",
+        "pdf": "6e238d59b36b13cf6cd6ea3f4f0157407996482031186e6c9575db7c5de018df",
+        "png": "67b5bd6457cbf1861da136041736e1358cbafb3501bd2ad81100d66d8ec1cb39"
+      },
+      "dimensions_in": [
+        10.6,
+        4.1
+      ],
+      "figure_id": "fig8_safety_envelope",
+      "caption": "Software-simulated scalar tank-level interval propagation (a) alongside 2 h real EPANET baseline/intervention probes on CTOWN.INP (b). Not certified IEC 61508 RTA.",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage4_v2_1_wntr_hydraulic_probe.json"
+      ],
+      "run_id": "RUN-V21-20270101T141714",
+      "generation_script": "src/dtsec/v2_1/figures_v2_1.py",
+      "generated_at_utc": "2027-01-01T14:17:55.918523+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage4_v2_1_wntr_hydraulic_probe.json": "599709aa5f2d885dc00f4426e26b96c7c543889151e43acb8c118a476747fad0"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig9_stage5_recovery.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig9_stage5_recovery.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\figures\\fig9_stage5_recovery.png"
+      },
+      "hashes": {
+        "svg": "a4ffddc18812fe88f7d5bfdb82361806b505ed3215dae6562dab67fa7a565f69",
+        "pdf": "1308068653b77c4e02975243ce47ebbedf88eee96507a9022d31fa6157aee4f5",
+        "png": "facf4ba2091e5df528284e1bb6be3398a5c4d58c63f162147e7f8220fc255803"
+      },
+      "dimensions_in": [
+        11.4,
+        4.9
+      ],
+      "figure_id": "fig9_stage5_recovery",
+      "caption": "Atomic SQLite BEGIN IMMEDIATE recovery across 13 fault/security conditions (30 trials each), proving zero state mutation on before_commit rollback.",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage5_v2_1_condition_summary.csv"
+      ],
+      "run_id": "RUN-V21-20270101T141714",
+      "generation_script": "src/dtsec/v2_1/figures_v2_1.py",
+      "generated_at_utc": "2027-01-01T14:17:55.918523+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2_1\\metrics\\stage5_v2_1_condition_summary.csv": "e4c9cafea3687a3d73dad5cf051c588262fcc67a725271ba24e52da4800df048"
+      }
+    }
+  ]
+}

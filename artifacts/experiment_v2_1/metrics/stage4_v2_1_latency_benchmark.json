@@ -1,0 +1,41 @@
+{
+  "reps": 50,
+  "warmup": 5,
+  "supervisory_budget_ms": 100.0,
+  "cli_subprocess": {
+    "opa_ms": {
+      "median": 43.631,
+      "p95": 47.736,
+      "p99": 56.295
+    },
+    "monitor_ms": {
+      "median": 0.017,
+      "p95": 0.02,
+      "p99": 0.026
+    },
+    "combined_ms": {
+      "median": 43.736,
+      "p95": 47.85,
+      "p99": 56.399
+    }
+  },
+  "resident_http_server": {
+    "available": true,
+    "error": null,
+    "opa_ms": {
+      "median": 1.583,
+      "p95": 2.453,
+      "p99": 2.913
+    },
+    "monitor_ms": {
+      "median": 0.012,
+      "p95": 0.017,
+      "p99": 0.022
+    },
+    "combined_ms": {
+      "median": 1.599,
+      "p95": 2.482,
+      "p99": 2.932
+    }
+  }
+}

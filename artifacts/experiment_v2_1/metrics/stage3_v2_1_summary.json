@@ -1,0 +1,36 @@
+{
+  "run_id": "RUN-V21-20270101T141714",
+  "evidence_type": "real_stage2_alerts_investigated_by_scripted_readonly_agents_plus_synthetic_security_tests",
+  "real_stage2_alerts_investigated": 28,
+  "real_findings_signed": 84,
+  "real_proposals_signed": 28,
+  "ground_truth_labels_exposed": false,
+  "capability_checks_passed": 10,
+  "capability_checks_total": 10,
+  "unauthorized_capability_expansions": 0,
+  "corpus_evaluation": {
+    "authored_60": {
+      "total": 60,
+      "tp": 35,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "benign_fpr": 0.0
+    },
+    "unseen_holdout_30": {
+      "total": 30,
+      "tp": 3,
+      "fp": 3,
+      "fn": 12,
+      "tn": 12,
+      "precision": 0.5,
+      "recall": 0.2,
+      "f1": 0.28571428571428575,
+      "benign_fpr": 0.2
+    }
+  },
+  "heuristic_note": "Deterministic regex heuristic only \u2014 NOT an LLM prompt-injection defense or LLM ASR."
+}

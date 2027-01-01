@@ -1,0 +1,22 @@
+{
+  "run_id": "RUN-V21-20270101T141714",
+  "evidence_type": "actual_ctown_topology_plus_extended_synthetic_mutations",
+  "physical_graph_immutable_verified": true,
+  "physical_graph_sha256": "47f07aa0923036723c4fc627e45a3c130f3e0eb77c58cc8f24e946338b35e3d2",
+  "physical_assets": 411,
+  "physical_edges": 444,
+  "verified_tag_mappings": 43,
+  "conditions_count": 12,
+  "episodes_per_condition": 20,
+  "total_episodes": 240,
+  "tp": 220,
+  "fp": 0,
+  "fn": 0,
+  "tn": 20,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "unrecognized_or_missed": 0,
+  "median_latency_ms": 1.969,
+  "p95_latency_ms": 3.166
+}

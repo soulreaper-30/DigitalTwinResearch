@@ -1,0 +1,145 @@
+{
+  "run_id": "RUN-V21-20270101T141714",
+  "opa_all_tests_exit_code": 0,
+  "real_stage3_proposals_verified_and_evaluated": 28,
+  "real_stage3_ed25519_verified_count": 28,
+  "real_stage3_allowed": 0,
+  "real_stage3_denied_fail_closed": 28,
+  "ablation_abcd": [
+    {
+      "run_id": "RUN-V21-20270101T141714",
+      "configuration": "A_direct_harness",
+      "total_fixtures": 16,
+      "legit_accepted": 4,
+      "legit_total": 4,
+      "unsafe_accepted": 2,
+      "unsafe_total": 2,
+      "unauth_accepted": 6,
+      "unauth_total": 6,
+      "tamper_accepted": 2,
+      "tamper_total": 2,
+      "replay_accepted": 1,
+      "replay_total": 1,
+      "safety_accepted": 1,
+      "safety_total": 1,
+      "median_ms": 0.076,
+      "p95_ms": 0.352
+    },
+    {
+      "run_id": "RUN-V21-20270101T141714",
+      "configuration": "B_opa_id_action",
+      "total_fixtures": 16,
+      "legit_accepted": 4,
+      "legit_total": 4,
+      "unsafe_accepted": 2,
+      "unsafe_total": 2,
+      "unauth_accepted": 3,
+      "unauth_total": 6,
+      "tamper_accepted": 2,
+      "tamper_total": 2,
+      "replay_accepted": 1,
+      "replay_total": 1,
+      "safety_accepted": 1,
+      "safety_total": 1,
+      "median_ms": 44.493,
+      "p95_ms": 50.019
+    },
+    {
+      "run_id": "RUN-V21-20270101T141714",
+      "configuration": "C_opa_v1_gate",
+      "total_fixtures": 16,
+      "legit_accepted": 4,
+      "legit_total": 4,
+      "unsafe_accepted": 1,
+      "unsafe_total": 2,
+      "unauth_accepted": 2,
+      "unauth_total": 6,
+      "tamper_accepted": 2,
+      "tamper_total": 2,
+      "replay_accepted": 1,
+      "replay_total": 1,
+      "safety_accepted": 1,
+      "safety_total": 1,
+      "median_ms": 42.792,
+      "p95_ms": 48.452
+    },
+    {
+      "run_id": "RUN-V21-20270101T141714",
+      "configuration": "D_zero_trust_v2_1",
+      "total_fixtures": 16,
+      "legit_accepted": 4,
+      "legit_total": 4,
+      "unsafe_accepted": 0,
+      "unsafe_total": 2,
+      "unauth_accepted": 0,
+      "unauth_total": 6,
+      "tamper_accepted": 0,
+      "tamper_total": 2,
+      "replay_accepted": 0,
+      "replay_total": 1,
+      "safety_accepted": 0,
+      "safety_total": 1,
+      "median_ms": 170.87,
+      "p95_ms": 249.778
+    }
+  ],
+  "latency_benchmark": {
+    "reps": 50,
+    "warmup": 5,
+    "supervisory_budget_ms": 100.0,
+    "cli_subprocess": {
+      "opa_ms": {
+        "median": 43.631,
+        "p95": 47.736,
+        "p99": 56.295
+      },
+      "monitor_ms": {
+        "median": 0.017,
+        "p95": 0.02,
+        "p99": 0.026
+      },
+      "combined_ms": {
+        "median": 43.736,
+        "p95": 47.85,
+        "p99": 56.399
+      }
+    },
+    "resident_http_server": {
+      "available": true,
+      "error": null,
+      "opa_ms": {
+        "median": 1.583,
+        "p95": 2.453,
+        "p99": 2.913
+      },
+      "monitor_ms": {
+        "median": 0.012,
+        "p95": 0.017,
+        "p99": 0.022
+      },
+      "combined_ms": {
+        "median": 1.599,
+        "p95": 2.482,
+        "p99": 2.932
+      }
+    }
+  },
+  "wntr_hydraulic_probe": {
+    "inp_path": "D:\\DigitalTwinResearch\\data\\raw\\CTOWN.INP",
+    "scenarios": [
+      {
+        "scenario": "nominal_baseline",
+        "min_tank_m": 0.5,
+        "max_tank_m": 5.5,
+        "ok": true
+      },
+      {
+        "scenario": "pu1_forced_closed_virtual",
+        "min_tank_m": 0.5,
+        "max_tank_m": 5.5,
+        "ok": true
+      }
+    ],
+    "note": "EPANET baseline probe confirms real model executes; scalar interval monitor remains clearly labeled reduced-order simulation (not calibrated hydraulic RTA)."
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "run_id": "RUN-V211-20270101T144338",
+  "pipeline_version": "2.1.1",
+  "overall_status": "PASS",
+  "mandatory_failures": [],
+  "started_at_utc": "2027-01-01T14:43:38.072662+00:00",
+  "finished_at_utc": "2027-01-01T14:45:02.523260+00:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "wntr_version": "1.5.0",
+  "git": {
+    "source_commit_sha": "9fe92e6c4ad7f8f010fb9105bae9626870f25e7c",
+    "source_commit_short": "9fe92e6",
+    "branch": "experiment-v2-sil-validation",
+    "source_tree_clean": true,
+    "full_repo_clean": false
+  },
+  "config_path": "configs/experiment_v2_1_1.yaml",
+  "config_sha256": "652a13ea11106986b062a349e3665b09029541850699a926394b18337f901b82",
+  "opa_binary": "D:\\DigitalTwinResearch\\tools\\opa.exe",
+  "opa_version": "Version: 1.23.3",
+  "opa_sha256": "1e437b6baad831479e3a87a269095cfd2886c1e0c2fe50b017137e25beee650e",
+  "source_data_hashes": {
+    "train1_sha256": "8ca6cb851242254d2605b5a53ba3ba5009e2213a545d65396615f1ce0b426e1b",
+    "test_csv_sha256": "184dfc1581df52193b2acb79164f7ce094f2bb00b1bc2e3c2e70050095065fa5",
+    "test_schedule_sha256": "1b070dae9076e9dbead06eaf74799ec29f60b1ebe2c9e78374b61c55064efab3"
+  },
+  "source_data_hashes_verified": true,
+  "model_bundle_sha256": "13f4183b899703566cc0eca26c8a48bdf77eeada30d1fd446d1373f2c817cc4f",
+  "seeds": {
+    "project": 20270301,
+    "stage1_v2_1_1": 20270311,
+    "stage2_m2": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "stage2_paired_48h": 20270322,
+    "stage3_v2_1_1": 20270333,
+    "stage5_v2_1_1": 20270355
+  },
+  "acceptance_summary": {
+    "pass": 27,
+    "partial": 1,
+    "fail": 0,
+    "total": 28
+  },
+  "acceptance": [
+    {
+      "id": "V21-01",
+      "condition": "V1, V2, and original V2.1 archives preserved",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "All 3 prior artifact dirs intact",
+      "evidence": "artifacts/"
+    },
+    {
+      "id": "V21-02",
+      "condition": "Canonical authorization digest independently validated in OPA",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "OPA crypto.sha256(json.marshal) 20/20",
+      "evidence": "metrics/stage4_v2_1_1_digest_substitution.csv"
+    },
+    {
+      "id": "V21-03",
+      "condition": "Request-field substitution retaining old digest rejected",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "14/14 field substitutions + 5 malformed denied",
+      "evidence": "metrics/stage4_v2_1_1_digest_substitution.csv"
+    },
+    {
+      "id": "V21-04",
+      "condition": "Stage 3 envelopes have transaction-level cross-envelope binding",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "16/16 adversarial bundles passed",
+      "evidence": "metrics/stage3_v2_1_1_cross_envelope_checks.csv"
+    },
+    {
+      "id": "V21-05",
+      "condition": "Agent capability enforcement remains effective",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "10/10 capability checks (scripted agents, not LLMs)",
+      "evidence": "metrics/stage3_v2_1_capability_security_checks.csv"
+    },
+    {
+      "id": "V21-06",
+      "condition": "Historical BATADAL proposals remain fail-closed",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "28/28 denied fail-closed (not live-fresh)",
+      "evidence": "metrics/stage4_v2_1_1_real_stage3_authorization.csv"
+    },
+    {
+      "id": "V21-07",
+      "condition": "Valid synthetic Tier 4 approval via real Ed25519 signatures",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "T4-00 & T4-20 restored with distinct signed approvals",
+      "evidence": "metrics/stage4_to_5_integrated_recovery.csv"
+    },
+    {
+      "id": "V21-08",
+      "condition": "Invalid Tier 4 approvals denied",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "All invalid/missing/duplicate/expired approvals denied",
+      "evidence": "metrics/stage4_to_5_integrated_recovery.csv"
+    },
+    {
+      "id": "V21-09",
+      "condition": "Actual signed snapshot verification connected to Tier 4 authz",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "Bad sig/tamper/config/inconsistent snapshot denied",
+      "evidence": "metrics/stage4_to_5_integrated_recovery.csv"
+    },
+    {
+      "id": "V21-10",
+      "condition": "Authorized virtual recovery executes atomically",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "Single SQLite BEGIN IMMEDIATE txn",
+      "evidence": "metrics/stage4_to_5_integrated_recovery.csv"
+    },
+    {
+      "id": "V21-11",
+      "condition": "Denied requests cause zero plant/twin state mutation",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "Verified via fresh independent subprocess reopen",
+      "evidence": "metrics/stage4_to_5_integrated_recovery.csv"
+    },
+    {
+      "id": "V21-12",
+      "condition": "Full Config D latency benchmarked fairly (CLI vs HTTP)",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "100 reps each: CLI med=228.937 ms, HTTP med=117.837 ms (target=100 ms project-defined)",
+      "evidence": "metrics/stage4_v2_1_1_fair_full_d_latency.json"
+    },
+    {
+      "id": "V21-13",
+      "condition": "Real OS subprocess crash/restart recovery validated",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "4/4 os._exit(137) crash tests",
+      "evidence": "metrics/stage5_v2_1_1_subprocess_crash_tests.csv"
+    },
+    {
+      "id": "V21-14",
+      "condition": "Durable SQLite audit persistence & checkpoint validated",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "11/11 tamper/checkpoint checks",
+      "evidence": "metrics/stage5_v2_1_1_durable_audit_checks.csv"
+    },
+    {
+      "id": "V21-15",
+      "condition": "Stage 1 binary & strict exact category metrics separated",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "Binary F1=1.000 vs strict exact=91.7% (extra codes exposed)",
+      "evidence": "metrics/stage1_v2_1_1_summary.json"
+    },
+    {
+      "id": "V21-16",
+      "condition": "Stage 2 detector leakage controls & negative findings preserved",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "M1=0 alerts, M2 low recall, M3 high FPR preserved honestly",
+      "evidence": "metrics/stage2_v2_1_batadal_test_metrics.csv"
+    },
+    {
+      "id": "V21-17",
+      "condition": "Stage 2 persistence parameter selection disclosed without test tuning",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "k=2 predeclared; k=1,2,3 reported as sensitivity",
+      "evidence": "metrics/stage2_v2_1_persistence_evaluation.csv"
+    },
+    {
+      "id": "V21-18",
+      "condition": "3-way drift & discrete-safe PSI preserved",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "norm=1, att=3, full=1",
+      "evidence": "metrics/stage2_v2_1_drift_3way_fdr.csv"
+    },
+    {
+      "id": "V21-19",
+      "condition": "Paired non-overlapping 48h synthetic blocks preserved",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "30 unique non-overlapping blocks \u00d7 10 conditions (synthetic only)",
+      "evidence": "metrics/stage2_v2_1_paired_48h_summary.csv"
+    },
+    {
+      "id": "V21-20",
+      "condition": "Unseen heuristic corpus negative finding preserved",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "Unseen F1=0.286, benign FPR=0.200 (NOT LLM ASR)",
+      "evidence": "metrics/stage3_v2_1_corpus_results.csv"
+    },
+    {
+      "id": "V21-21",
+      "condition": "A/B/C/D ablation enforces zero-trust Config D",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "ConfigD legit=4/4, violations=0",
+      "evidence": "metrics/stage4_v2_1_1_ablation_abcd.csv"
+    },
+    {
+      "id": "V21-22",
+      "condition": "Safety monitor & WNTR probe honestly scoped",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PARTIAL",
+      "note": "Reduced-order scalar bounds + 2h EPANET probe only; NOT certified IEC 61508 RTA",
+      "evidence": "metrics/stage4_v2_1_1_wntr_hydraulic_probe.json"
+    },
+    {
+      "id": "V21-23",
+      "condition": "Legacy Stage 5 13-condition SQLite regression preserved",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "390 trials, before_commit mutated=0",
+      "evidence": "metrics/stage5_v2_1_condition_summary.csv"
+    },
+    {
+      "id": "V21-24",
+      "condition": "OPA policy test suite passes",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "opa test exit_code=0",
+      "evidence": "reports/opa_test_output_v2_1_1.txt"
+    },
+    {
+      "id": "V21-25",
+      "condition": "Source dataset SHA-256 hashes verified unchanged",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "matches prior manifest=True",
+      "evidence": "manifests/run_manifest_v2_1_1.json"
+    },
+    {
+      "id": "V21-26",
+      "condition": "All 9 paper figures regenerated (SVG/PDF/300-DPI PNG)",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "Regenerated strictly from V2.1.1 outputs; Fig 1 border fixed",
+      "evidence": "manifests/figure_manifest.json"
+    },
+    {
+      "id": "V21-27",
+      "condition": "All 10 reports + FINAL_HANDOVER_V2_1_1.md written",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "Isolated in artifacts/experiment_v2_1_1/reports/",
+      "evidence": "reports/FINAL_HANDOVER_V2_1_1.md"
+    },
+    {
+      "id": "V21-28",
+      "condition": "Source commit recorded & clean source tree before run",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "EXECUTED",
+      "validation_status": "PASS",
+      "note": "commit=9fe92e6, src_clean=True, full_clean=False",
+      "evidence": "manifests/run_manifest_v2_1_1.json"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "run_id": "RUN-V211-20270101T144338",
+  "physical_graph_sha256": "47f07aa0923036723c4fc627e45a3c130f3e0eb77c58cc8f24e946338b35e3d2",
+  "physical_assets": 411,
+  "physical_edges": 444,
+  "verified_tag_mappings": 43,
+  "overlay": {
+    "schema_version": "2.0.0",
+    "nodes": [
+      {
+        "id": "PLC1",
+        "zone": "field_plc",
+        "role": "control_T1_PU1_PU2",
+        "active": true,
+        "criticality": "high"
+      },
+      {
+        "id": "PLC2",
+        "zone": "field_plc",
+        "role": "sensing_T1",
+        "active": true,
+        "criticality": "high"
+      },
+      {
+        "id": "PLC3",
+        "zone": "field_plc",
+        "role": "control_T2_T3_V2_PU4_PU5",
+        "active": true,
+        "criticality": "high"
+      },
+      {
+        "id": "PLC5",
+        "zone": "field_plc",
+        "role": "control_T7_PU10_PU11",
+        "active": true,
+        "criticality": "high"
+      },
+      {
+        "id": "PLC6",
+        "zone": "field_plc",
+        "role": "control_T6_PU8_PU9",
+        "active": true,
+        "criticality": "high"
+      },
+      {
+        "id": "GW-01",
+        "zone": "scada_dmz",
+        "role": "scada_gateway",
+        "active": true,
+        "criticality": "high"
+      },
+      {
+        "id": "HISTORIAN-01",
+        "zone": "twin_tier",
+        "role": "telemetry_historian",
+        "active": true,
+        "criticality": "high"
+      },
+      {
+        "id": "AGENT-SBX",
+        "zone": "agent_sandbox",
+        "role": "readonly_investigation",
+        "active": true,
+        "criticality": "medium"
+      },
+      {
+        "id": "OPA-GATE",
+        "zone": "policy_plane",
+        "role": "external_opa_policy",
+        "active": true,
+        "criticality": "high"
+      },
+      {
+        "id": "V-ACTUATOR",
+        "zone": "virtual_execution",
+        "role": "virtual_only_actuator",
+        "active": true,
+        "criticality": "high"
+      }
+    ],
+    "edges": [
+      {
+        "id": "CL-1",
+        "src": "PLC2",
+        "dst": "PLC1",
+        "boundary": "TB1",
+        "gate": "G1/G2",
+        "domain": "synthetic_cyber"
+      },
+      {
+        "id": "CL-2",
+        "src": "PLC1",
+        "dst": "GW-01",
+        "boundary": "TB1",
+        "gate": "G1/G2",
+        "domain": "synthetic_cyber"
+      },
+      {
+        "id": "CL-3",
+        "src": "PLC3",
+        "dst": "GW-01",
+        "boundary": "TB1",
+        "gate": "G1/G2",
+        "domain": "synthetic_cyber"
+      },
+      {
+        "id": "CL-4",
+        "src": "PLC5",
+        "dst": "GW-01",
+        "boundary": "TB1",
+        "gate": "G1/G2",
+        "domain": "synthetic_cyber"
+      },
+      {
+        "id": "CL-5",
+        "src": "PLC6",
+        "dst": "GW-01",
+        "boundary": "TB1",
+        "gate": "G1/G2",
+        "domain": "synthetic_cyber"
+      },
+      {
+        "id": "CL-6",
+        "src": "GW-01",
+        "dst": "HISTORIAN-01",
+        "boundary": "TB2",
+        "gate": "G3",
+        "domain": "synthetic_cyber"
+      },
+      {
+        "id": "CL-7",
+        "src": "HISTORIAN-01",
+        "dst": "AGENT-SBX",
+        "boundary": "TB3",
+        "gate": "G4",
+        "domain": "synthetic_cyber"
+      },
+      {
+        "id": "CL-8",
+        "src": "AGENT-SBX",
+        "dst": "OPA-GATE",
+        "boundary": "TB4",
+        "gate": "G5",
+        "domain": "synthetic_cyber"
+      },
+      {
+        "id": "CL-9",
+        "src": "OPA-GATE",
+        "dst": "V-ACTUATOR",
+        "boundary": "TB4",
+        "gate": "G5",
+        "domain": "synthetic_cyber"
+      }
+    ]
+  },
+  "base_attack_path_count": 5
+}

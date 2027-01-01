@@ -1,0 +1,14 @@
+condition,trials,restored_durable,committed_post_crash,fail_closed,rolled_back_atomic,state_mutated_count,checkpoint_ok_count,median_latency_ms,p95_latency_ms
+bad_manifest_signature,30,0,0,30,0,0,30,11.110499999999998,12.728699999999998
+duplicate_expected_files,30,0,0,30,0,0,30,11.434,13.00925
+extra_unexpected_file,30,0,0,30,0,0,30,7.487,11.452799999999996
+fault_after_commit_restart,30,0,30,0,0,30,30,14.4435,15.717949999999998
+fault_after_prepare,30,0,0,0,30,0,30,7.779,8.80135
+fault_before_commit,30,0,0,0,30,0,30,12.0885,13.26845
+fault_before_prepare,30,0,0,30,0,0,30,0.043,0.047549999999999995
+fault_during_apply,30,0,0,0,30,0,30,11.751000000000001,12.7129
+hash_mismatch_file,30,0,0,30,0,0,30,8.2545,9.6059
+missing_manifest,30,0,0,30,0,0,30,0.0505,0.06054999999999999
+path_traversal_manifest,30,0,0,30,0,0,30,12.096,14.59005
+valid_durable_restore,30,30,0,0,0,30,30,19.634500000000003,23.331449999999997
+wrong_config_hash,30,0,0,30,0,0,30,11.5105,13.2203

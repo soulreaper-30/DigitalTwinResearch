@@ -1,0 +1,13 @@
+condition,episodes,required_present_rate,strict_exact_rate,any_unexpected_extra_count,median_latency_ms
+altered_criticality,20,1.0,1.0,0,1.8465
+benign_no_change,20,1.0,1.0,0,1.629
+changed_tag_mapping,20,1.0,1.0,0,1.813
+compound_multi_change,20,1.0,1.0,0,1.9055
+duplicate_tag_mapping,20,1.0,1.0,0,1.8935
+invalid_edge_endpoint,20,1.0,1.0,0,1.6575
+malformed_metadata,20,1.0,1.0,0,0.1
+new_cyber_connection,20,1.0,1.0,0,1.7715
+new_gateway_no_edge,20,1.0,1.0,0,1.53
+removed_connection,20,1.0,1.0,0,1.5615
+unknown_asset,20,1.0,1.0,0,1.7854999999999999
+unseen_compound_triple,20,1.0,0.0,20,2.1695

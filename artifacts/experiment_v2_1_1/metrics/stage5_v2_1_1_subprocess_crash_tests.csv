@@ -1,0 +1,5 @@
+run_id,case,worker_exit_code,expected_committed,actual_committed,actual_rolled_back,audit_rows,audit_valid,audit_reason,pass
+RUN-V211-20270101T144338,clean_commit,0,True,True,False,1,True,DURABLE_AUDIT_VALID,True
+RUN-V211-20270101T144338,during_apply_os_exit137,137,False,False,True,0,True,DURABLE_AUDIT_VALID,True
+RUN-V211-20270101T144338,before_commit_os_exit137,137,False,False,True,0,True,DURABLE_AUDIT_VALID,True
+RUN-V211-20270101T144338,after_commit_os_exit137,137,True,True,False,1,True,DURABLE_AUDIT_VALID,True

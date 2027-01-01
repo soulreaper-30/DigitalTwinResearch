@@ -1,0 +1,18 @@
+{
+  "inp_path": "D:\\DigitalTwinResearch\\data\\raw\\CTOWN.INP",
+  "scenarios": [
+    {
+      "scenario": "nominal_baseline",
+      "min_tank_m": 0.5,
+      "max_tank_m": 5.5,
+      "ok": true
+    },
+    {
+      "scenario": "pu1_forced_closed_virtual",
+      "min_tank_m": 0.5,
+      "max_tank_m": 5.5,
+      "ok": true
+    }
+  ],
+  "note": "EPANET baseline probe confirms real model executes; scalar interval monitor remains clearly labeled reduced-order simulation (not calibrated hydraulic RTA)."
+}

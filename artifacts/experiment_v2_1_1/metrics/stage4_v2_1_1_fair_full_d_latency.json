@@ -1,0 +1,33 @@
+{
+  "run_id": "RUN-V211-20270101T144338",
+  "supervisory_target_ms": 100.0,
+  "target_note": "Project-defined supervisory evaluation target, not a universal industrial standard.",
+  "modes": {
+    "cli_subprocess_full_d": {
+      "warmup_reps": 10,
+      "measured_reps": 100,
+      "median_ms": 228.937,
+      "p95_ms": 324.056,
+      "p99_ms": 333.978,
+      "min_ms": 151.063,
+      "max_ms": 334.516,
+      "allows": 100,
+      "denies": 0,
+      "failures": 0,
+      "timeouts": 0
+    },
+    "resident_http_full_d": {
+      "warmup_reps": 10,
+      "measured_reps": 100,
+      "median_ms": 117.837,
+      "p95_ms": 191.936,
+      "p99_ms": 209.718,
+      "min_ms": 82.611,
+      "max_ms": 211.24,
+      "allows": 100,
+      "denies": 0,
+      "failures": 0,
+      "timeouts": 0
+    }
+  }
+}

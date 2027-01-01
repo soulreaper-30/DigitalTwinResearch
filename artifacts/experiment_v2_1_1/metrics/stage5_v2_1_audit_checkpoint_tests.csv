@@ -1,0 +1,9 @@
+case,expected_valid,actual_valid,reason,pass
+valid_chain_with_checkpoint,True,True,CHAIN_AND_CHECKPOINT_VALID,True
+modified_record,False,False,EVENT_HASH_TAMPERED_AT_2,True
+deleted_record,False,False,TRUNCATION_OR_LENGTH_MISMATCH,True
+reordered_records,False,False,SEQUENCE_ERROR_AT_2,True
+truncated_chain,False,False,TRUNCATION_OR_LENGTH_MISMATCH,True
+recomputed_chain_vs_old_checkpoint,False,False,CHECKPOINT_HEAD_HASH_MISMATCH,True
+missing_checkpoint,False,False,MISSING_TRUSTED_CHECKPOINT,True
+invalid_checkpoint_signature,False,False,INVALID_CHECKPOINT_SIGNATURE,True

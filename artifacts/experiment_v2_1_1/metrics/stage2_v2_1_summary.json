@@ -1,0 +1,27 @@
+{
+  "run_id": "RUN-V211-20270101T144338",
+  "evidence_type": "real_batadal_benchmark_and_non_overlapping_paired_synthetic_blocks",
+  "splits": {
+    "fit_rows": 5256,
+    "calibration_rows": 1752,
+    "donor_rows": 1753,
+    "heldout_test_rows": 2089
+  },
+  "source_hashes": {
+    "train1_sha256": "8ca6cb851242254d2605b5a53ba3ba5009e2213a545d65396615f1ce0b426e1b",
+    "test_csv_sha256": "184dfc1581df52193b2acb79164f7ce094f2bb00b1bc2e3c2e70050095065fa5",
+    "test_schedule_sha256": "1b070dae9076e9dbead06eaf74799ec29f60b1ebe2c9e78374b61c55064efab3"
+  },
+  "model_bundle_sha256": "13f4183b899703566cc0eca26c8a48bdf77eeada30d1fd446d1373f2c817cc4f",
+  "m2_seed42_flagged_rows": 28,
+  "m2_seed42_handoff_to_stage3": 28,
+  "drift_alerts_fit_vs_normal_test": 1,
+  "drift_alerts_fit_vs_attack_windows": 3,
+  "drift_alerts_fit_vs_full_test": 1,
+  "paired_non_overlapping_blocks": 30,
+  "block_length_hours": 48,
+  "overlap_verified_zero": true,
+  "paired_episodes_total": 300,
+  "normal_test_rows": 1682,
+  "attack_window_rows": 407
+}

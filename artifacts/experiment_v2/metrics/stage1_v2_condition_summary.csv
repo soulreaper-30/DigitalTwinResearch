@@ -1,0 +1,7 @@
+condition,episodes,exact_matches,accuracy,mean_path_delta,median_latency_ms,p95_latency_ms
+altered_criticality_config,30,30,1.0,0.0,3.915,5.39
+changed_tag_mapping,30,30,1.0,0.0,3.115,3.651
+new_cyber_connection,30,30,1.0,1.167,3.772,5.151
+new_device_gateway,30,30,1.0,0.0,3.093,3.589
+no_change_control,30,30,1.0,0.0,2.948,3.704
+removed_device,30,30,1.0,-1.1,3.314,4.236

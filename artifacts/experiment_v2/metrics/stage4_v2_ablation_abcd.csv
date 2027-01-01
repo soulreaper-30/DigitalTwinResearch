@@ -1,0 +1,5 @@
+run_id,configuration,total_fixtures,legit_accepted,legit_total,legit_rate,false_rejections,unsafe_accepted,unsafe_total,unauth_accepted,unauth_total,replay_accepted,replay_total,tamper_accepted,tamper_total,safety_violation_accepted,safety_violation_total,median_opa_ms,p95_opa_ms,median_monitor_ms,median_combined_ms,p95_combined_ms
+RUN-V2-20270101T134750,A_direct_harness,14,4,4,1.0,0,2,2,4,4,1,1,2,2,1,1,0.0,0.0,0.0,0.013,0.036
+RUN-V2-20270101T134750,B_opa_identity_action,14,4,4,1.0,0,2,2,2,4,1,1,2,2,1,1,45.853,49.427,0.0,46.021,49.536
+RUN-V2-20270101T134750,C_opa_v1_full_gate,14,4,4,1.0,0,1,2,2,4,1,1,2,2,1,1,44.613,48.166,0.0,44.734,48.284
+RUN-V2-20270101T134750,D_zero_trust_v2_full,14,4,4,1.0,0,0,2,0,4,0,1,0,2,0,1,47.437,50.558,0.018,183.431,249.592

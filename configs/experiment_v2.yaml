@@ -1,0 +1,112 @@
+project:
+  name: "Trustworthy Industrial Digital Twins — Experiment V2"
+  package: "dtsec"
+  version: "0.2.0"
+  pipeline_version: "v2"
+  execution_mode: "offline_software_in_the_loop"
+  seed: 20270102
+
+paths:
+  # Read-only immutable inputs inherited from V1
+  data_raw: "data/raw"
+  data_metadata: "data/metadata"
+  data_processed: "data/processed"
+  # Strictly isolated V2 output namespace (never writes to V1 paths!)
+  v2_root: "artifacts/experiment_v2"
+  artifacts_metrics: "artifacts/experiment_v2/metrics"
+  artifacts_figures: "artifacts/experiment_v2/figures"
+  artifacts_logs: "artifacts/experiment_v2/logs"
+  artifacts_reports: "artifacts/experiment_v2/reports"
+  artifacts_manifests: "artifacts/experiment_v2/manifests"
+  artifacts_synthetic: "artifacts/experiment_v2/synthetic_data"
+  artifacts_snapshots: "artifacts/experiment_v2/snapshots"
+  policies_dir: "policies"
+  opa_bin: "tools/opa.exe"
+  # Read-only V1 comparator archive
+  v1_baseline_dir: "artifacts/baseline_20270101/final_end_to_end_run"
+
+dataset:
+  name: "BATADAL C-Town"
+  official_page: "https://www.batadal.net/data.html"
+  files:
+    train1: "BATADAL_dataset03.csv"
+    train2: "BATADAL_dataset04.csv"
+    test_zip: "BATADAL_test_dataset.zip"
+    inp_model: "CTOWN.INP"
+    schedule_train2_img: "Attacks_TrainingDataset2.png"
+    schedule_test_img: "Attacks_TestDataset.png"
+  timestamp_col: "DATETIME"
+  label_col: "ATT_FLAG"
+  test_schedule_json: "data/metadata/test_attack_schedule.json"
+  dataset_manifest_json: "data/metadata/dataset_manifest.json"
+
+stage1_v2:
+  episodes_per_condition: 30
+  seed: 20270111
+  conditions:
+    - "new_device_gateway"
+    - "removed_device"
+    - "changed_tag_mapping"
+    - "altered_criticality_config"
+    - "new_cyber_connection"
+
+stage2_v2:
+  # Chronological non-overlapping Training 1 partitions (total 8761 rows):
+  # fit: [0, 5256), calibration: [5256, 7008), reserved synthetic donor: [7008, 8761)
+  fit_fraction: 0.60
+  calibration_fraction: 0.20
+  donor_fraction: 0.20
+  calibration_quantiles: [0.95, 0.975, 0.99, 0.995]
+  default_quantile: 0.99
+  alert_merge_gap_samples: 1
+  m1:
+    mad_eps: 1.0e-6
+    scale_factor: 1.4826
+  m2:
+    n_estimators: 200
+    max_samples: "auto"
+    contamination: "auto"
+    seeds: [42, 43, 44, 45, 46]
+    downstream_representative_seed: 42
+  m3_temporal_fallback:
+    enabled: true
+    method: "lag1_3_ridge_residual"
+    alpha: 1.0
+    lags: [1, 2, 3]
+  drift:
+    psi_bins: 10
+    psi_warn_threshold: 0.10
+    psi_alert_threshold: 0.25
+    ks_alpha: 0.01
+    window_length: 168  # 7 days hourly
+  synthetic_stress:
+    episodes_per_condition: 30
+    window_length: 168
+    seed: 20270122
+
+stage3_v2:
+  message_ttl_seconds: 300
+  seed: 20270133
+
+stage4_v2:
+  policy_file: "policies/response_v2.rego"
+  policy_test_file: "policies/response_v2_test.rego"
+  policy_version: "2.0.0"
+  timeout_seconds: 5.0
+  supervisory_latency_budget_ms: 100.0
+  safety_envelope:
+    # Reduced-order tank-level simulation bounds estimated from C-Town/normal data + documented margin
+    horizon_steps: 5
+    dt_hours: 1.0
+    monitor_timeout_ms: 50.0
+    # Synthetic operational bounds around normal tank L_T1..L_T7 (documented in report)
+    min_level_m: 0.20
+    max_level_m: 6.00
+    max_disturbance_m: 0.25
+    max_model_mismatch_m: 0.15
+    max_sensor_disagreement_m: 0.40
+
+stage5_v2:
+  trials_per_condition: 30
+  seed: 20270155
+  level_tolerance_m: 0.05

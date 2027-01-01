@@ -1,0 +1,56 @@
+{
+  "run_id": "RUN-V2-20270101T134750",
+  "evidence_type": "real_batadal_benchmark_and_separate_synthetic_stress",
+  "splits": {
+    "train1_total_rows": 8761,
+    "fit_rows": 5256,
+    "fit_range": [
+      "2014-01-06 00:00:00",
+      "2014-08-12 23:00:00"
+    ],
+    "calibration_rows": 1752,
+    "calibration_range": [
+      "2014-08-13 00:00:00",
+      "2014-10-24 23:00:00"
+    ],
+    "donor_rows": 1753,
+    "donor_range": [
+      "2014-10-25 00:00:00",
+      "2015-01-06 00:00:00"
+    ],
+    "heldout_test_rows": 2089
+  },
+  "source_hashes": {
+    "train1_sha256": "8ca6cb851242254d2605b5a53ba3ba5009e2213a545d65396615f1ce0b426e1b",
+    "test_csv_sha256": "184dfc1581df52193b2acb79164f7ce094f2bb00b1bc2e3c2e70050095065fa5",
+    "test_schedule_sha256": "1b070dae9076e9dbead06eaf74799ec29f60b1ebe2c9e78374b61c55064efab3"
+  },
+  "model_bundle_path": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\snapshots\\models\\frozen_detectors_v2_RUN-V2-20270101T134750.pkl",
+  "model_bundle_sha256": "13f4183b899703566cc0eca26c8a48bdf77eeada30d1fd446d1373f2c817cc4f",
+  "quantiles_evaluated": [
+    0.95,
+    0.975,
+    0.99,
+    0.995
+  ],
+  "default_quantile": 0.99,
+  "m2_seed42_flagged_rows": 28,
+  "m2_seed42_attributed_rows": 28,
+  "m2_attribution_method": "leave_one_feature_out_median_occlusion_NOT_SHAP",
+  "real_drift_alert_features": 4,
+  "synthetic_episodes_total": 300,
+  "synthetic_conditions": [
+    "clean",
+    "benign_offset",
+    "benign_noise",
+    "benign_slow_drift",
+    "benign_regime_shift",
+    "attack_fdi",
+    "attack_replay",
+    "attack_stuck_at",
+    "attack_scaling",
+    "attack_coordinated"
+  ],
+  "autonomous_online_learning": false,
+  "test_schedule_exposed_to_fit_or_threshold": false
+}

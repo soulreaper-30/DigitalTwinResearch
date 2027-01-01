@@ -1,0 +1,81 @@
+{
+  "run_id": "RUN-V2-20270101T134750",
+  "evidence_type": "actual_ctown_topology_plus_synthetic_change_fixtures",
+  "fixture_note": "Seed/parameter variations over the common immutable C-Town template; not independent plant experiments.",
+  "seed": 20270111,
+  "episodes_per_condition": 30,
+  "total_episodes": 180,
+  "physical_graph_immutable_verified": true,
+  "physical_graph_sha256": "47f07aa0923036723c4fc627e45a3c130f3e0eb77c58cc8f24e946338b35e3d2",
+  "physical_assets": 411,
+  "physical_edges": 444,
+  "verified_tag_mappings": 43,
+  "base_attack_path_count": 5,
+  "tp": 150,
+  "fp": 0,
+  "fn": 0,
+  "tn": 30,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "missed_changes": 0,
+  "false_change_alarms": 0,
+  "median_update_latency_ms": 3.253,
+  "p95_update_latency_ms": 4.627,
+  "by_condition": [
+    {
+      "condition": "altered_criticality_config",
+      "episodes": 30,
+      "exact_matches": 30,
+      "accuracy": 1.0,
+      "mean_path_delta": 0.0,
+      "median_latency_ms": 3.915,
+      "p95_latency_ms": 5.39
+    },
+    {
+      "condition": "changed_tag_mapping",
+      "episodes": 30,
+      "exact_matches": 30,
+      "accuracy": 1.0,
+      "mean_path_delta": 0.0,
+      "median_latency_ms": 3.115,
+      "p95_latency_ms": 3.651
+    },
+    {
+      "condition": "new_cyber_connection",
+      "episodes": 30,
+      "exact_matches": 30,
+      "accuracy": 1.0,
+      "mean_path_delta": 1.167,
+      "median_latency_ms": 3.772,
+      "p95_latency_ms": 5.151
+    },
+    {
+      "condition": "new_device_gateway",
+      "episodes": 30,
+      "exact_matches": 30,
+      "accuracy": 1.0,
+      "mean_path_delta": 0.0,
+      "median_latency_ms": 3.093,
+      "p95_latency_ms": 3.589
+    },
+    {
+      "condition": "no_change_control",
+      "episodes": 30,
+      "exact_matches": 30,
+      "accuracy": 1.0,
+      "mean_path_delta": 0.0,
+      "median_latency_ms": 2.948,
+      "p95_latency_ms": 3.704
+    },
+    {
+      "condition": "removed_device",
+      "episodes": 30,
+      "exact_matches": 30,
+      "accuracy": 1.0,
+      "mean_path_delta": -1.1,
+      "median_latency_ms": 3.314,
+      "p95_latency_ms": 4.236
+    }
+  ]
+}

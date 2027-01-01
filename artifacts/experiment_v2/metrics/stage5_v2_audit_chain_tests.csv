@@ -1,0 +1,6 @@
+case,expected_valid,actual_valid,reason
+valid_chain,True,True,CHAIN_VALID
+modified_record,False,False,EVENT_HASH_TAMPERED_AT_2
+deleted_record,False,False,TRUNCATION_OR_LENGTH_MISMATCH
+reordered_records,False,False,SEQUENCE_ERROR_AT_2
+truncated_chain,False,False,TRUNCATION_OR_LENGTH_MISMATCH

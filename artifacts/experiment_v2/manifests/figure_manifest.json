@@ -1,0 +1,257 @@
+{
+  "run_id": "RUN-V2-20270101T134750",
+  "generated_at_utc": "2027-01-01T13:49:20.631163+00:00",
+  "figure_count": 9,
+  "formats": [
+    "svg",
+    "pdf",
+    "png (300 DPI)"
+  ],
+  "figures": [
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig1_architecture.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig1_architecture.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig1_architecture.png"
+      },
+      "hashes": {
+        "svg": "71c7155c7b1220c7e1a2dc0717f477db869fbaf59264d298e8b4556b4c4c8f14",
+        "pdf": "0031041124bf81820e2c93df0b274adffbf7ec527064ac2d705df27f53cbdc2a",
+        "png": "38490dc9bd82b68c78d70cdf24fad04b43c38f175e482a90aa0f90beeb33c9df"
+      },
+      "dimensions_in": [
+        10.5,
+        5.2
+      ],
+      "figure_id": "fig1_architecture",
+      "caption": "Five-stage offline SIL architecture showing implemented V2 trust boundaries (TB2\u2013TB4) versus out-of-scope HIL, TPM/HSM, live LLM, and human-subject validation.",
+      "source_files": [],
+      "run_id": "RUN-V2-20270101T134750",
+      "generation_script": "src/dtsec/v2/figures.py",
+      "generated_at_utc": "2027-01-01T13:49:20.629178+00:00",
+      "source_hashes": {}
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig2_ctown_overlay.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig2_ctown_overlay.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig2_ctown_overlay.png"
+      },
+      "hashes": {
+        "svg": "a3ce193a2567d6a254587393abe7159de819d412213bcc3ebca171a5900f1f02",
+        "pdf": "fa560b570ee6dea1ae4668eb4f99be7fe817090b8fbb2f39fc860b87802023e8",
+        "png": "84ea63353cfab536bb743cf74dc0fff3a8b7f25ddc1eb94f27b4508f063f6ab5"
+      },
+      "dimensions_in": [
+        11.2,
+        4.9
+      ],
+      "figure_id": "fig2_ctown_overlay",
+      "caption": "Immutable C-Town physical hydraulic topology (a; 411 assets, 444 edges) separated from the synthetic cyber/trust-boundary overlay (b).",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\data\\metadata\\asset_inventory.csv",
+        "D:\\DigitalTwinResearch\\data\\metadata\\network_edges.csv",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\manifests\\cyber_overlay_base_v2.json"
+      ],
+      "run_id": "RUN-V2-20270101T134750",
+      "generation_script": "src/dtsec/v2/figures.py",
+      "generated_at_utc": "2027-01-01T13:49:20.629178+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\data\\metadata\\asset_inventory.csv": "3e2eb6c96be723c7921d2a0b130b6af5f4dc3322526cc9c54b7672606c28655e",
+        "D:\\DigitalTwinResearch\\data\\metadata\\network_edges.csv": "9be99edd6a261c01649e97b677902b3aa3719bfd858665608a8d79927a0e6e49",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\manifests\\cyber_overlay_base_v2.json": "e3c6bb1fc9ec7e3f1c68d7c4687246d2b1c0e9744aa865c15cc8fbebaa68f271"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig3_batadal_detection.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig3_batadal_detection.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig3_batadal_detection.png"
+      },
+      "hashes": {
+        "svg": "bcb3decfb5367aeadd029ef78161c47624629fd12124196aed02cae7f8c7d98c",
+        "pdf": "0020391ff1f2040d9c52a2da7f34187f4bba39e673ec27909608058da360ebbf",
+        "png": "129bdf00b53d3c7fcbad51284a4ccf717871019d19db3356d2e23511786ccd17"
+      },
+      "dimensions_in": [
+        10.2,
+        4.2
+      ],
+      "figure_id": "fig3_batadal_detection",
+      "caption": "Real BATADAL held-out test threshold sensitivity using strictly normal-only calibration quantiles (0.95\u20130.995). Exposes M3 fallback's high false-alarm rate.",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage2_v2_threshold_sensitivity.csv"
+      ],
+      "run_id": "RUN-V2-20270101T134750",
+      "generation_script": "src/dtsec/v2/figures.py",
+      "generated_at_utc": "2027-01-01T13:49:20.630165+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage2_v2_threshold_sensitivity.csv": "928d9cbf12779dc5e4c5f49e328a505d0e2065e090cd9cb9b7d9933ce20a92a7"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig4_drift_stress.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig4_drift_stress.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig4_drift_stress.png"
+      },
+      "hashes": {
+        "svg": "bc6141bc2e7dee2887d38dfebc1d9917c4b9a5f26919c2c95dda8315c754d3c6",
+        "pdf": "ae0a82a82977794a37f4361d76d18fcfe889f93da44f100bcd141c919f30b2c0",
+        "png": "3456c2b130f2f0326e6beb7b66ba196ec27c4a441a76d55c4bf20377de521304"
+      },
+      "dimensions_in": [
+        11.0,
+        4.6
+      ],
+      "figure_id": "fig4_drift_stress",
+      "caption": "Synthetic telemetry-level perturbations (30 episodes per condition from reserved Training 1 donor): detector trigger rates and advisory PSI drift scores.",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage2_v2_synthetic_stress_summary.csv"
+      ],
+      "run_id": "RUN-V2-20270101T134750",
+      "generation_script": "src/dtsec/v2/figures.py",
+      "generated_at_utc": "2027-01-01T13:49:20.630165+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage2_v2_synthetic_stress_summary.csv": "f7cc7309a8d4518bebb059aa79224b44f0fa09856428155a540cd597add247f5"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig5_m2_attribution.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig5_m2_attribution.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig5_m2_attribution.png"
+      },
+      "hashes": {
+        "svg": "358e5fb509696ff22ec29fe3eecf7e5313bd14f3b1a70a61988aa45dde91bea8",
+        "pdf": "b25253f421c5e04b5e66d08af00aee4b9ab2124a9e423c0cb1205447271f7ac6",
+        "png": "c748d53b4db72d27e96399e5db0cb5ee78d38d9576a23ca1eb10d94be5973f37"
+      },
+      "dimensions_in": [
+        8.6,
+        4.4
+      ],
+      "figure_id": "fig5_m2_attribution",
+      "caption": "Top rank-1 leave-one-feature-out median occlusion features for M2 seed-42 flagged BATADAL test alerts mapped to verified C-Town assets (not SHAP or causal proof).",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage2_v2_m2_occlusion_attribution_details.csv"
+      ],
+      "run_id": "RUN-V2-20270101T134750",
+      "generation_script": "src/dtsec/v2/figures.py",
+      "generated_at_utc": "2027-01-01T13:49:20.630165+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage2_v2_m2_occlusion_attribution_details.csv": "33d380881ff11189eba2fc80f5360f8632e3d51690ac69951f6e43a9fca6980a"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig6_stage3_adversarial.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig6_stage3_adversarial.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig6_stage3_adversarial.png"
+      },
+      "hashes": {
+        "svg": "4d26d46d84ccea4e5fe4cb04e1ec100515adab57dc302a04e7eafad9aa5c0b52",
+        "pdf": "b1f108320cad79c4cd5e9795442d3665af34c439853e3d6d51e5945e6297e039",
+        "png": "10448538aa9af94c0351fb229440611a7d373faf9537156deac13698b46595e4"
+      },
+      "dimensions_in": [
+        11.8,
+        4.3
+      ],
+      "figure_id": "fig6_stage3_adversarial",
+      "caption": "Synthetic Stage 3 verification: Ed25519 signature/identity/replay checks (a) and deterministic heuristic flagging on 60 adversarial/benign text fixtures (b). Not LLM ASR.",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage3_v2_signature_checks.csv",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage3_v2_adversarial_corpus_results.csv"
+      ],
+      "run_id": "RUN-V2-20270101T134750",
+      "generation_script": "src/dtsec/v2/figures.py",
+      "generated_at_utc": "2027-01-01T13:49:20.631163+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage3_v2_signature_checks.csv": "4c31c81eb053dc75e061fd3cb75d37153e099a79a0977c8a6fb199a76df1fb8a",
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage3_v2_adversarial_corpus_results.csv": "73e68f94a74958d89436b18d27c9ed05b43ccdb24723f519ec21ff332b787799"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig7_stage4_ablation.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig7_stage4_ablation.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig7_stage4_ablation.png"
+      },
+      "hashes": {
+        "svg": "332ac8dae002deecf4dba075c3aca954ef331e5d8d79a92fdd7b5b3bc7be2329",
+        "pdf": "8640551ea72feba065fb4a59b73026046b11f64a699e3061f3be8bc8d681db2f",
+        "png": "8223efa6beb0d4c4facb7b7c3661806cf1677262fabdfb9af52bb0bc84ee982e"
+      },
+      "dimensions_in": [
+        11.2,
+        4.4
+      ],
+      "figure_id": "fig7_stage4_ablation",
+      "caption": "Synthetic Stage 4 ablation comparing A (direct harness), B (OPA ID/action), C (V1 OPA gate), and D (V2 zero-trust gate with Ed25519, distinct approvals, SQLite replay protection, and safety-envelope monitor).",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage4_v2_ablation_abcd.csv"
+      ],
+      "run_id": "RUN-V2-20270101T134750",
+      "generation_script": "src/dtsec/v2/figures.py",
+      "generated_at_utc": "2027-01-01T13:49:20.631163+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage4_v2_ablation_abcd.csv": "af40504d364d9d6806aa7c7b8dd50ba725bfca33238e6336d450e1d80a3b8970"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig8_safety_envelope.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig8_safety_envelope.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig8_safety_envelope.png"
+      },
+      "hashes": {
+        "svg": "1467c620261668a57ea4c3b7472f869f8e45fdd044cded4d0857aa55f3988bc7",
+        "pdf": "6d2093652f04f0e030b15850e5105215a41d4ecd545df2fe4d81d90c6c819395",
+        "png": "fa1c3fd0576e7cf15ed76789ada37bb7c7f4661053a98aebd4b390748623a17a"
+      },
+      "dimensions_in": [
+        8.8,
+        4.3
+      ],
+      "figure_id": "fig8_safety_envelope",
+      "caption": "Software-simulated finite-horizon reachable tank-level intervals against declared operational bounds (0.20\u20136.00 m). Not certified IEC 61508 RTA.",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage4_v2_safety_envelope_results.csv"
+      ],
+      "run_id": "RUN-V2-20270101T134750",
+      "generation_script": "src/dtsec/v2/figures.py",
+      "generated_at_utc": "2027-01-01T13:49:20.631163+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage4_v2_safety_envelope_results.csv": "e559e41dd5f20e0e25b3e98888bff498f0a9134f12e1bc43ecda0fcbec8305c9"
+      }
+    },
+    {
+      "paths": {
+        "svg": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig9_stage5_recovery.svg",
+        "pdf": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig9_stage5_recovery.pdf",
+        "png": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\figures\\fig9_stage5_recovery.png"
+      },
+      "hashes": {
+        "svg": "bb24f16acbff36f4923183f7959b33ccba6eb0cede1f38a871191913b6a92dd7",
+        "pdf": "d5e7bc357f1814230b7070dc7e07e0b535b7a1c4ae21d800b622ad84f2186426",
+        "png": "387d4021864270f0c2a23e74722e12368d2f0801bdbb495cebdf935c4b055326"
+      },
+      "dimensions_in": [
+        11.2,
+        4.6
+      ],
+      "figure_id": "fig9_stage5_recovery",
+      "caption": "Outcome distribution (a) and latency (b) across 300 controlled Stage 5 trials (30 per condition) testing Ed25519 manifests, safe paths, and atomic fault injection into VirtualStateStore.",
+      "source_files": [
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage5_v2_condition_summary.csv"
+      ],
+      "run_id": "RUN-V2-20270101T134750",
+      "generation_script": "src/dtsec/v2/figures.py",
+      "generated_at_utc": "2027-01-01T13:49:20.631163+00:00",
+      "source_hashes": {
+        "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\metrics\\stage5_v2_condition_summary.csv": "ff5d5f2c1497ff62a68f0a6313d575a1dc702372b6afff3dba4bda76bc19f72f"
+      }
+    }
+  ]
+}

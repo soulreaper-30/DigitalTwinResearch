@@ -20,6 +20,18 @@ tools/*
 # Logs and temporary artifacts
 artifacts/logs/*.jsonl
 artifacts/logs/*.log
+artifacts/experiment_v2/logs/*
+artifacts/experiment_v2/snapshots/*
+artifacts/experiment_v2/synthetic_data/*
+*.pem
+*.key
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+temp.inp
+temp.rpt
+temp.bin
 .ipynb_checkpoints/
 
 # OS / editor

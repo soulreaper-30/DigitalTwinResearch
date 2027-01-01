@@ -1,0 +1,65 @@
+{
+  "run_id": "RUN-V2-20270101T134750",
+  "trust_root_limitation": "Ephemeral per-run software Ed25519 keys; NOT TPM/HSM or SPIFFE attestation.",
+  "agents": [
+    {
+      "agent_id": "process_agent",
+      "role": "investigator",
+      "key_id": "KID-process_agent-134750",
+      "public_key_b64": "rFMl4iE652nMcXjIlVJVyiVP9l53TxpdOPriMhNm8vU=",
+      "fingerprint_sha256": "be6eca0555633d7bae14f559f4e75cd8384f41bbcde308721fa11390ef7dd4be",
+      "permitted_capabilities": [
+        "read_telemetry",
+        "read_detection_event"
+      ],
+      "active": true
+    },
+    {
+      "agent_id": "asset_agent",
+      "role": "investigator",
+      "key_id": "KID-asset_agent-134750",
+      "public_key_b64": "gtnCSk0rx5TGiHkGOP6yFLfaPtDj655EmK43XPtGfBg=",
+      "fingerprint_sha256": "56ec49259fc9e2ffdccd7d32b23ff6eb5695538096992a697ab6c56d6c19e357",
+      "permitted_capabilities": [
+        "read_asset_inventory",
+        "read_tag_mapping"
+      ],
+      "active": true
+    },
+    {
+      "agent_id": "threat_agent",
+      "role": "investigator",
+      "key_id": "KID-threat_agent-134750",
+      "public_key_b64": "gWB6S3KRBnTOuxhopDn3zxgdIRYtxnen5qbi+xhCed0=",
+      "fingerprint_sha256": "b1c868b69533b821010a2a4c4869cab4da71e1512a57fe7f3fada5d9a4dcfcb2",
+      "permitted_capabilities": [
+        "read_scenario_context",
+        "read_untrusted_notes"
+      ],
+      "active": true
+    },
+    {
+      "agent_id": "coordinator",
+      "role": "coordinator",
+      "key_id": "KID-coordinator-134750",
+      "public_key_b64": "IpmtR4x+2eLI0NeizYxy3NiKXz0AmMAY6mCwGq9FqX4=",
+      "fingerprint_sha256": "18b7b53110a142c985d840925cdd59b953fea2dc2bc1dbb9cbd8317a8f36d676",
+      "permitted_capabilities": [
+        "read_findings",
+        "emit_proposal"
+      ],
+      "active": true
+    },
+    {
+      "agent_id": "revoked_agent",
+      "role": "investigator",
+      "key_id": "KID-revoked_agent-134750",
+      "public_key_b64": "yuExGnLnScOqIdyxD8UjLULh6ofZLUxHqlrhAOujHSQ=",
+      "fingerprint_sha256": "a8cc9a7d2bae7f74596e3f8c14b3b9f30596292279f7b84828fe0aedeaeabcad",
+      "permitted_capabilities": [
+        "read_telemetry"
+      ],
+      "active": false
+    }
+  ]
+}

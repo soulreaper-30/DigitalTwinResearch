@@ -63,6 +63,7 @@ class OpaPolicyAdapter:
         policy_file: Path,
         timeout_seconds: float = 5.0,
         policy_version: str = "1.0.0",
+        query: str = "data.dtsec.authz.decision",
     ) -> None:
         if not opa_bin.is_file():
             raise FileNotFoundError(f"OPA binary does not exist: {opa_bin}")
@@ -72,6 +73,7 @@ class OpaPolicyAdapter:
         self.policy_file = policy_file
         self.timeout_seconds = timeout_seconds
         self.policy_version = policy_version
+        self.query = query
 
     def evaluate(self, policy_input: dict[str, Any]) -> OpaDecision:
         """Invoke `opa eval` externally and return a typed OpaDecision (fail-closed)."""
@@ -101,7 +103,7 @@ class OpaPolicyAdapter:
             "--data",
             str(self.policy_file),
             "--stdin-input",
-            "data.dtsec.authz.decision",
+            self.query,
         ]
         t0 = time.perf_counter()
         try:

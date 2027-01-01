@@ -1,0 +1,11 @@
+condition,trials,restored,fail_closed,rolled_back,recovery_required,state_mutated_count,audit_valid_count,median_latency_ms,p95_latency_ms
+bad_manifest_signature,30,0,30,0,0,0,30,11.755,13.664
+extra_unexpected_file,30,0,30,0,0,0,30,11.325,14.263
+fault_after_prepare,30,0,0,30,0,0,30,12.144,14.899
+fault_before_commit,30,0,0,0,30,30,30,12.715,14.723
+fault_before_prepare,30,0,30,0,0,0,30,0.051,0.067
+fault_during_apply,30,0,0,30,0,0,30,12.219,13.458
+hash_mismatch_file,30,0,30,0,0,0,30,13.478,15.422
+missing_manifest,30,0,30,0,0,0,30,0.116,0.202
+path_traversal_manifest,30,0,30,0,0,0,30,12.438,15.255
+valid_signed_restore,30,30,0,0,0,30,30,12.742,14.8

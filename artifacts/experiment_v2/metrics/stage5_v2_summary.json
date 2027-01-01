@@ -1,0 +1,132 @@
+{
+  "run_id": "RUN-V2-20270101T134750",
+  "evidence_type": "synthetic_local_cryptographic_and_transactional_recovery_simulation",
+  "trials_per_condition": 30,
+  "total_trials": 300,
+  "audit_chain_tests_passed": 5,
+  "audit_chain_tests_total": 5,
+  "public_key_fingerprint_sha256": "d6ad623814a70cb206e45fd98d95c3f3c2701b4c43e1ecb7f1a8f225f612517b",
+  "trust_root_limitation": "Ephemeral per-run software Ed25519 key; NOT hardware TPM/HSM attestation.",
+  "by_condition": [
+    {
+      "condition": "bad_manifest_signature",
+      "trials": 30,
+      "restored": 0,
+      "fail_closed": 30,
+      "rolled_back": 0,
+      "recovery_required": 0,
+      "state_mutated_count": 0,
+      "audit_valid_count": 30,
+      "median_latency_ms": 11.755,
+      "p95_latency_ms": 13.664
+    },
+    {
+      "condition": "extra_unexpected_file",
+      "trials": 30,
+      "restored": 0,
+      "fail_closed": 30,
+      "rolled_back": 0,
+      "recovery_required": 0,
+      "state_mutated_count": 0,
+      "audit_valid_count": 30,
+      "median_latency_ms": 11.325,
+      "p95_latency_ms": 14.263
+    },
+    {
+      "condition": "fault_after_prepare",
+      "trials": 30,
+      "restored": 0,
+      "fail_closed": 0,
+      "rolled_back": 30,
+      "recovery_required": 0,
+      "state_mutated_count": 0,
+      "audit_valid_count": 30,
+      "median_latency_ms": 12.144,
+      "p95_latency_ms": 14.899
+    },
+    {
+      "condition": "fault_before_commit",
+      "trials": 30,
+      "restored": 0,
+      "fail_closed": 0,
+      "rolled_back": 0,
+      "recovery_required": 30,
+      "state_mutated_count": 30,
+      "audit_valid_count": 30,
+      "median_latency_ms": 12.715,
+      "p95_latency_ms": 14.723
+    },
+    {
+      "condition": "fault_before_prepare",
+      "trials": 30,
+      "restored": 0,
+      "fail_closed": 30,
+      "rolled_back": 0,
+      "recovery_required": 0,
+      "state_mutated_count": 0,
+      "audit_valid_count": 30,
+      "median_latency_ms": 0.051,
+      "p95_latency_ms": 0.067
+    },
+    {
+      "condition": "fault_during_apply",
+      "trials": 30,
+      "restored": 0,
+      "fail_closed": 0,
+      "rolled_back": 30,
+      "recovery_required": 0,
+      "state_mutated_count": 0,
+      "audit_valid_count": 30,
+      "median_latency_ms": 12.219,
+      "p95_latency_ms": 13.458
+    },
+    {
+      "condition": "hash_mismatch_file",
+      "trials": 30,
+      "restored": 0,
+      "fail_closed": 30,
+      "rolled_back": 0,
+      "recovery_required": 0,
+      "state_mutated_count": 0,
+      "audit_valid_count": 30,
+      "median_latency_ms": 13.478,
+      "p95_latency_ms": 15.422
+    },
+    {
+      "condition": "missing_manifest",
+      "trials": 30,
+      "restored": 0,
+      "fail_closed": 30,
+      "rolled_back": 0,
+      "recovery_required": 0,
+      "state_mutated_count": 0,
+      "audit_valid_count": 30,
+      "median_latency_ms": 0.116,
+      "p95_latency_ms": 0.202
+    },
+    {
+      "condition": "path_traversal_manifest",
+      "trials": 30,
+      "restored": 0,
+      "fail_closed": 30,
+      "rolled_back": 0,
+      "recovery_required": 0,
+      "state_mutated_count": 0,
+      "audit_valid_count": 30,
+      "median_latency_ms": 12.438,
+      "p95_latency_ms": 15.255
+    },
+    {
+      "condition": "valid_signed_restore",
+      "trials": 30,
+      "restored": 30,
+      "fail_closed": 0,
+      "rolled_back": 0,
+      "recovery_required": 0,
+      "state_mutated_count": 30,
+      "audit_valid_count": 30,
+      "median_latency_ms": 12.742,
+      "p95_latency_ms": 14.8
+    }
+  ]
+}

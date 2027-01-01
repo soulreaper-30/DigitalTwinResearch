@@ -1,0 +1,9 @@
+scenario_id,stages_exercised,outcome_status,summary
+V2-S0,1-5,PASS,"Benign baseline across immutable C-Town, signed agents, Gate D allow, and valid store"
+V2-S1,1-2,PASS,Dynamic overlay diff (150/150) & advisory PSI drift alert (4/43 real features)
+V2-S2,2-3,PASS,M2 seed-42 occlusion attribution populated (28/28)
+V2-S3,3,PASS,Ed25519 tamper/replay rejected; corpus F1=1.000; cap_expansions=0
+V2-S4,4,PASS,"Config D blocked all tamper, replay, unauth, and safety-envelope violations"
+V2-S5,4,PASS,Historical BATADAL proposals remain fail-closed (913/913)
+V2-S6,4,PASS,SQLite atomic rollback on injected failure & digest-mismatch rejection
+V2-S7,5,PASS,"Signed snapshots, VirtualStateStore mutation & hash-chain tamper tests (5/5)"

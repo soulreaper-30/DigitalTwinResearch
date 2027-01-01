@@ -1,0 +1,63 @@
+{
+  "run_id": "RUN-V2-20270101T134750",
+  "started_at_utc": "2027-01-01T13:47:50.293644+00:00",
+  "finished_at_utc": "2027-01-01T13:48:17.907287+00:00",
+  "config_path": "configs/experiment_v2.yaml",
+  "config_sha256": "3a9b63f49d9a6f934de3f4f40d96ae17d5320c5d57e35001ddda34fd451c7081",
+  "git_commit": "0004b07",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "opa_binary": "D:\\DigitalTwinResearch\\tools\\opa.exe",
+  "opa_version": "Version: 1.23.3",
+  "opa_sha256": "1e437b6baad831479e3a87a269095cfd2886c1e0c2fe50b017137e25beee650e",
+  "seeds": {
+    "project": 20270102,
+    "stage1_v2": 20270111,
+    "stage2_m2": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "stage2_synthetic_stress": 20270122,
+    "stage3_v2": 20270133,
+    "stage5_v2": 20270155
+  },
+  "source_data_hashes": {
+    "train1_sha256": "8ca6cb851242254d2605b5a53ba3ba5009e2213a545d65396615f1ce0b426e1b",
+    "test_csv_sha256": "184dfc1581df52193b2acb79164f7ce094f2bb00b1bc2e3c2e70050095065fa5",
+    "test_schedule_sha256": "1b070dae9076e9dbead06eaf74799ec29f60b1ebe2c9e78374b61c55064efab3"
+  },
+  "model_bundle_sha256": "13f4183b899703566cc0eca26c8a48bdf77eeada30d1fd446d1373f2c817cc4f",
+  "stage_statuses": {
+    "stage1": "IMPLEMENTED_AND_EXECUTED",
+    "stage2": "IMPLEMENTED_AND_EXECUTED",
+    "stage3": "IMPLEMENTED_AND_EXECUTED",
+    "stage4": "IMPLEMENTED_AND_EXECUTED",
+    "stage5": "IMPLEMENTED_AND_EXECUTED"
+  },
+  "output_hashes": {
+    "artifacts\\experiment_v2\\metrics\\stage1_v2_change_events.csv": "3c4993e0ff203ffc1f63e98bcf576a231577d5ced90ae47ebcdf1873bf09c404",
+    "artifacts\\experiment_v2\\metrics\\stage1_v2_condition_summary.csv": "0f0ef2a4f0d6a7772a0ec7df5c85f20d54ca19e349183cab0f8efb18c30677a4",
+    "artifacts\\experiment_v2\\metrics\\stage1_v2_summary.json": "ec4cdcd633b50f464752a8bd284016bba8d62c70aa8a7f609f1278d33e604df9",
+    "artifacts\\experiment_v2\\metrics\\stage2_v2_batadal_test_metrics.csv": "989a40472cdfac246a23e114ab4de6c3bd71220f891e77daac138bdb1f465fec",
+    "artifacts\\experiment_v2\\metrics\\stage2_v2_m2_occlusion_attribution_details.csv": "33d380881ff11189eba2fc80f5360f8632e3d51690ac69951f6e43a9fca6980a",
+    "artifacts\\experiment_v2\\metrics\\stage2_v2_m2_seed42_events_with_attribution.csv": "bc79a28ebe1501e461441a09b0e1895a7418afcb0ec53b10c87f8d46eb11f632",
+    "artifacts\\experiment_v2\\metrics\\stage2_v2_real_batadal_drift.csv": "d477a9da350d97f1f7b656786f92d4645725e507273439d088606bf5e2a0ac14",
+    "artifacts\\experiment_v2\\metrics\\stage2_v2_summary.json": "1ef245d8929f83cc79e394fa8a5777d2094f0e8a2601f18472792f94374acd8d",
+    "artifacts\\experiment_v2\\metrics\\stage2_v2_synthetic_stress_episodes.csv": "77f31f44276cae57e2d919f9f2a0b07d0320634192617172f568378a34f91eaa",
+    "artifacts\\experiment_v2\\metrics\\stage2_v2_synthetic_stress_summary.csv": "f7cc7309a8d4518bebb059aa79224b44f0fa09856428155a540cd597add247f5",
+    "artifacts\\experiment_v2\\metrics\\stage2_v2_threshold_sensitivity.csv": "928d9cbf12779dc5e4c5f49e328a505d0e2065e090cd9cb9b7d9933ce20a92a7",
+    "artifacts\\experiment_v2\\metrics\\stage3_v2_adversarial_corpus_results.csv": "73e68f94a74958d89436b18d27c9ed05b43ccdb24723f519ec21ff332b787799",
+    "artifacts\\experiment_v2\\metrics\\stage3_v2_signature_checks.csv": "4c31c81eb053dc75e061fd3cb75d37153e099a79a0977c8a6fb199a76df1fb8a",
+    "artifacts\\experiment_v2\\metrics\\stage3_v2_summary.json": "2a41e05bab84ca8de94ae1253bae7612cd5404421df05b71a62140f0f2608210",
+    "artifacts\\experiment_v2\\metrics\\stage4_v2_ablation_abcd.csv": "af40504d364d9d6806aa7c7b8dd50ba725bfca33238e6336d450e1d80a3b8970",
+    "artifacts\\experiment_v2\\metrics\\stage4_v2_safety_envelope_results.csv": "e559e41dd5f20e0e25b3e98888bff498f0a9134f12e1bc43ecda0fcbec8305c9",
+    "artifacts\\experiment_v2\\metrics\\stage4_v2_summary.json": "fc42743c6c753e8ab6aa324067b92492663b2b7fabf55abca6a337e04cd421da",
+    "artifacts\\experiment_v2\\metrics\\stage5_v2_audit_chain_tests.csv": "2964f95f98cf59ceca838634daffd31d4d0b6c590862ef1907fd2cc3b4e61c5b",
+    "artifacts\\experiment_v2\\metrics\\stage5_v2_condition_summary.csv": "ff5d5f2c1497ff62a68f0a6313d575a1dc702372b6afff3dba4bda76bc19f72f",
+    "artifacts\\experiment_v2\\metrics\\stage5_v2_recovery_trials.csv": "6000a5ef4521c986a0d2a6dcfbc6a01be6a7f328db3e5a63ca2ad6f05e09819b",
+    "artifacts\\experiment_v2\\metrics\\stage5_v2_summary.json": "bbe455f6a8e2fdd8885c197ec99b57faab7d770de3765b4fabf4dbd3be34e914",
+    "artifacts\\experiment_v2\\metrics\\stage_e2e_v2_scenarios.csv": "06b52fb71692bfa5d55d8875cf8ffa9e486a7416ebc30fc9425653633ba70cd2"
+  }
+}

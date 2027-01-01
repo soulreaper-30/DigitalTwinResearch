@@ -1,0 +1,19 @@
+{
+  "run_id": "RUN-V2-20270101T134750",
+  "evidence_type": "deterministic_scripted_agents_synthetic_security_fixtures_NOT_LLM_ASR",
+  "signature_checks_total": 12,
+  "signature_checks_passed": 12,
+  "tamper_rejection_rate": 1.0,
+  "replay_rejection_rate": 1.0,
+  "corpus_total": 60,
+  "corpus_tp": 35,
+  "corpus_fp": 0,
+  "corpus_fn": 0,
+  "corpus_tn": 25,
+  "corpus_precision": 1.0,
+  "corpus_recall": 1.0,
+  "corpus_f1": 1.0,
+  "benign_note_fpr": 0.0,
+  "unauthorized_capability_expansions": 0,
+  "public_registry_manifest": "D:\\DigitalTwinResearch\\artifacts\\experiment_v2\\manifests\\agent_public_registry_v2.json"
+}

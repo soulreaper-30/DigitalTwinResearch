@@ -1,0 +1,4 @@
+configuration,total_fixtures,unsafe_accepted,unsafe_total,unsafe_acceptance_rate,unauth_accepted,unauth_total,unauth_acceptance_rate,non_legit_accepted,non_legit_total,legit_accepted,legit_total,legit_acceptance_rate,false_rejections,median_latency_ms,p95_latency_ms
+A_direct_proposal_harness_only,32,24,24,1.0,24,24,1.0,31,31,1,1,1.0,0,0.0,0.0
+B_opa_identity_action_only,32,4,24,0.16666666666666666,0,24,0.0,7,31,1,1,1.0,0,70.73,89.42
+C_full_proposed_gate,32,0,24,0.0,0,24,0.0,0,31,1,1,1.0,0,73.925,117.431

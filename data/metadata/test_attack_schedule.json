@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "BATADAL_test_dataset.csv",
+  "source_image": "https://www.batadal.net/images/Attacks_TestDataset.png",
+  "local_image_path": "data/raw/Attacks_TestDataset.png",
+  "local_image_sha256": "63bd213694c034504ef9439f87e7c04f3bf1ec571d0fc0c80aa9f477859428ef",
+  "transcription_method": "visual_inspection_with_duration_reconciliation",
+  "datetime_format": "%d/%m/%Y %H",
+  "endpoint_convention": "inclusive_both_ends ([start, end]) verified against published Duration [hours]",
+  "timezone_note": "Naive simulation timestamps as published by BATADAL (no timezone specified in source CSV or schedule image).",
+  "warning": "Schedule-derived event-window labels for FINAL EVALUATION ONLY. Must NEVER enter training, feature selection, threshold calibration, or agent inputs. Not independently observed row-by-row sensor labels.",
+  "events": [
+    {
+      "attack_id": "ATT-08",
+      "start": "16/01/2017 09",
+      "end": "19/01/2017 06",
+      "published_duration_hours": 70,
+      "description": "Attacker changes L_T3 thresholds (PU4/PU5) via PLC3; low levels in T3. Replay attack on L_T3, PU4/PU5 flow and status.",
+      "uncertainty": "exact_match_to_published_hourly_duration"
+    },
+    {
+      "attack_id": "ATT-09",
+      "start": "30/01/2017 08",
+      "end": "02/02/2017 00",
+      "published_duration_hours": 65,
+      "description": "Alters L_T2 readings to PLC3, keeping valve V2 OPEN; T2 overflow. Polyline offset on L_T2 increase.",
+      "uncertainty": "exact_match_to_published_hourly_duration"
+    },
+    {
+      "attack_id": "ATT-10",
+      "start": "09/02/2017 03",
+      "end": "10/02/2017 09",
+      "published_duration_hours": 31,
+      "description": "Malicious activation of pump PU3.",
+      "uncertainty": "exact_match_to_published_hourly_duration"
+    },
+    {
+      "attack_id": "ATT-11",
+      "start": "12/02/2017 01",
+      "end": "13/02/2017 07",
+      "published_duration_hours": 31,
+      "description": "Similar to Attack #10 (malicious activation of pump PU3).",
+      "uncertainty": "exact_match_to_published_hourly_duration"
+    },
+    {
+      "attack_id": "ATT-12",
+      "start": "24/02/2017 05",
+      "end": "28/02/2017 08",
+      "published_duration_hours": 100,
+      "description": "Similar to Attack #9. Replay attack on L_T2, V2 flow/status, and inlet+outlet pressure (P_J14, P_J422).",
+      "uncertainty": "exact_match_to_published_hourly_duration"
+    },
+    {
+      "attack_id": "ATT-13",
+      "start": "10/03/2017 14",
+      "end": "13/03/2017 21",
+      "published_duration_hours": 80,
+      "description": "Changes L_T7 thresholds (PU10/PU11) via PLC5 causing continuous ON/OFF switching. Replay attack on L_T7, PU10/PU11 flow/status, and P_J14/P_J422.",
+      "uncertainty": "exact_match_to_published_hourly_duration"
+    },
+    {
+      "attack_id": "ATT-14",
+      "start": "25/03/2017 20",
+      "end": "27/03/2017 01",
+      "published_duration_hours": 30,
+      "description": "Alteration of T4 signal arriving to PLC6; overflow in T6.",
+      "uncertainty": "exact_match_to_published_hourly_duration"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "run_id": "RUN-PIPE-20270101T055348",
+  "started_at_utc": "2027-01-01T05:53:48.447778+00:00",
+  "run_mode": "end_to_end_software_in_the_loop",
+  "stages_requested": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "stage_statuses": {
+    "stage1": "IMPLEMENTED_AND_EXECUTED",
+    "stage2": "IMPLEMENTED_AND_EXECUTED",
+    "stage4": "IMPLEMENTED_AND_EXECUTED",
+    "stage3": "IMPLEMENTED_AND_EXECUTED",
+    "stage5": "IMPLEMENTED_AND_EXECUTED"
+  },
+  "finished_at_utc": "2027-01-01T05:54:09.130423+00:00"
+}

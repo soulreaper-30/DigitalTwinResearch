@@ -1,0 +1,81 @@
+project:
+  name: "Trustworthy Industrial Digital Twins"
+  package: "dtsec"
+  version: "0.1.0"
+  execution_mode: "offline_software_in_the_loop"
+  seed: 42
+
+paths:
+  data_raw: "data/raw"
+  data_metadata: "data/metadata"
+  data_processed: "data/processed"
+  policies_dir: "policies"
+  artifacts_figures: "artifacts/figures"
+  artifacts_metrics: "artifacts/metrics"
+  artifacts_logs: "artifacts/logs"
+  artifacts_reports: "artifacts/reports"
+  opa_bin: "tools/opa.exe"
+
+dataset:
+  name: "BATADAL C-Town"
+  official_page: "https://www.batadal.net/data.html"
+  files:
+    train1: "BATADAL_dataset03.csv"
+    train2: "BATADAL_dataset04.csv"
+    test_zip: "BATADAL_test_dataset.zip"
+    inp_model: "CTOWN.INP"
+    schedule_train2_img: "Attacks_TrainingDataset2.png"
+    schedule_test_img: "Attacks_TestDataset.png"
+  timestamp_col: "DATETIME"
+  label_col: "ATT_FLAG"
+  tag_mapping_csv: "data/metadata/tag_mapping.csv"
+  test_schedule_json: "data/metadata/test_attack_schedule.json"
+  train2_schedule_json: "data/metadata/train2_attack_schedule.json"
+  dataset_manifest_json: "data/metadata/dataset_manifest.json"
+
+detection:
+  # Chronological split fractions within normal-only Training Dataset 1
+  train_fit_fraction: 0.70
+  calibration_fraction: 0.30
+  # Predeclared false-alarm operating point on normal calibration window
+  target_fpr_calibration: 0.01
+  # Alert merging gap (in sampling intervals; 1 = merge adjacent hourly alerts)
+  alert_merge_gap_samples: 1
+  # M1: Robust statistical threshold (per-feature median/MAD, max or mean aggregation)
+  m1:
+    mad_eps: 1.0e-6
+    scale_factor: 1.4826
+    aggregation: "max_abs_z"
+    quantile_calibration: 0.99
+  # M2: Isolation Forest (unsupervised ML baseline, >= 5 fixed seeds)
+  m2:
+    n_estimators: 200
+    max_samples: "auto"
+    contamination: "auto"
+    seeds: [42, 43, 44, 45, 46]
+    quantile_calibration: 0.99
+  # M3 fallback: Statistical temporal prediction residual (NOT physics-informed!)
+  # Only used if hydraulic twin residual calibration gate fails.
+  m3_temporal_fallback:
+    enabled: true
+    method: "lag1_ridge_residual"
+    alpha: 1.0
+    lags: [1, 2, 3]
+    quantile_calibration: 0.99
+  # Physics-informed residual gate (enabled ONLY when C-Town/SCADA calibration passes)
+  m3_physics_residual:
+    enabled: false
+    reason: "Pending Gate G1/W2 hydraulic alignment and calibration audit"
+    max_allowed_rmse_fraction: 0.15
+
+policy:
+  policy_file: "policies/response.rego"
+  test_file: "policies/response_test.rego"
+  policy_version: "1.0.0"
+  timeout_seconds: 5.0
+  default_decision: "DENY"
+
+recovery:
+  snapshot_dir: "data/processed/snapshots"
+  hash_algorithm: "sha256"
+  trials_per_case: 10

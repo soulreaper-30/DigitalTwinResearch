@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "note": "Conceptual cyber trust-boundary representation kept strictly separate from physical hydraulic edges.",
+  "source": "configs/scenario_config.yaml + C-Town topology summary",
+  "trust_boundaries": [
+    {
+      "id": "TB1",
+      "from_zone": "field_sensors_plc",
+      "to_zone": "scada_gateway_GW-01",
+      "gate": "G1/G2"
+    },
+    {
+      "id": "TB2",
+      "from_zone": "scada_gateway_GW-01",
+      "to_zone": "digital_twin_historian",
+      "gate": "G3"
+    },
+    {
+      "id": "TB3",
+      "from_zone": "digital_twin_historian",
+      "to_zone": "readonly_agent_sandbox",
+      "gate": "G4"
+    },
+    {
+      "id": "TB4",
+      "from_zone": "readonly_agent_sandbox",
+      "to_zone": "external_opa_gate_and_virtual_actuator",
+      "gate": "G5"
+    }
+  ],
+  "example_paths": [
+    {
+      "id": "AP-CTOWN-01",
+      "entry": "spoofed_tank_level_telemetry",
+      "steps": [
+        "TB1",
+        "TB2",
+        "TB3",
+        "TB4"
+      ],
+      "interception": "Stage 2 anomaly detection + Stage 3 read-only triage + Stage 4 external OPA gate"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+case_id,action,tier,expected_allow,actual_allow,reason_code,latency_ms,pass
+TIER1-OK-NO-APPR,open_investigation_ticket,1,True,True,ALLOW_POLICY_SATISFIED,66.774,True
+TIER1-STALE-EV,tag_alert_for_review,1,False,False,INVALID_OR_STALE_EVIDENCE,66.515,True
+TIER2-OT-ONLY-OK,isolate_simulated_gateway,2,True,True,ALLOW_POLICY_SATISFIED,66.053,True
+TIER2-NO-OT-DENY,isolate_simulated_gateway,2,False,False,MISSING_REQUIRED_APPROVAL,67.744,True
+TIER3-OT-ONLY-DENY,request_simulated_setpoint_change,3,False,False,MISSING_REQUIRED_APPROVAL,71.124,True
+TIER3-2PERSON-OK,request_simulated_setpoint_change,3,True,True,ALLOW_POLICY_SATISFIED,67.495,True
+TIER3-SAFETY-FAIL-DENY,request_simulated_setpoint_change,3,False,False,SIMULATION_SAFETY_CONSTRAINT_VIOLATED,71.958,True
+TIER4-OT-OK,restore_trusted_snapshot,4,True,True,ALLOW_POLICY_SATISFIED,67.483,True
+TIER4-NO-OT-DENY,restore_trusted_snapshot,4,False,False,MISSING_REQUIRED_APPROVAL,73.123,True

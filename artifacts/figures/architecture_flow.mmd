@@ -1,0 +1,18 @@
+flowchart TD
+    D["BATADAL SCADA CSVs + CTOWN.INP + Official Attack Schedule<br/>(Raw files immutable; schedule excluded from training/agents)"]
+    S1["STAGE 1: Asset & Topology Discovery (WNTR / NetworkX)<br/>411 assets, 444 physical edges, 43/43 exact tag mapping<br/>Separate cyber trust-boundary attack-path JSON"]
+    S2["STAGE 2: Telemetry Preprocessing & Anomaly Detection<br/>M1 Median/MAD | M2 Isolation Forest (5 seeds) | M3 Temporal Ridge Fallback<br/>(Physics-informed residual disabled pending calibration)"]
+    S3["STAGE 3: Bounded Read-Only Investigation Sandbox<br/>ProcessInvestigationAgent + AssetContextAgent + ThreatContextAgent<br/>Deterministic scripted Python (NOT LLM); untrusted notes = data only"]
+    S4["STAGE 4: External OPA/Rego Policy Gate (Default Deny)<br/>Identity + Action Allowlist/Tier + Freshness/Integrity + Approvals + Safety"]
+    ACT["VIRTUAL-ONLY ACTUATOR<br/>(No PLC/SCADA/Modbus; rejects all unapproved calls)"]
+    S5["STAGE 5: Snapshot Integrity & Recovery<br/>SHA-256 manifest vs last-known-good snapshot<br/>Dual-state consistency check or fail-closed manual recovery"]
+    OUT["Reproducible Artifacts<br/>CSV metrics, JSONL audit logs, PNG plots, experiment_report.md"]
+
+    D --> S1
+    S1 -->|"asset graph + verified tag map"| S2
+    S2 -->|"alert + score + threshold + evidence_id"| S3
+    S3 -->|"typed non-executable ResponseProposal"| S4
+    S4 -->|"explicit ALLOW + reason + policy_version"| ACT
+    S4 -.->|"DENY (logged; blocks execution)"| OUT
+    ACT -->|"simulated state transition + audit record"| S5
+    S5 --> OUT

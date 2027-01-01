@@ -1,0 +1,31 @@
+{
+  "generated_at_utc": "2027-01-01T05:53:50.463671+00:00",
+  "inp_file": "D:\\DigitalTwinResearch\\data\\raw\\CTOWN.INP",
+  "inp_sha256": "9198b0bb43f551b29bfb550e206ff95f1df220118fc0068c7f130cec78d58d9e",
+  "graph_sha256": "99f915f4ff2e8d5f3c2dd5abda9ef6772f9f63d84f2cb4258e9eed80c644a862",
+  "counts": {
+    "reservoirs": 1,
+    "tanks": 7,
+    "junctions": 388,
+    "pipes": 429,
+    "pumps": 11,
+    "valves": 4,
+    "inventory_rows": 411,
+    "edge_rows": 444
+  },
+  "simulator_probe": {
+    "wntr_version": "1.5.0",
+    "epanet_available": true,
+    "epanet_error": null,
+    "epanet_sample_rows": 97,
+    "wntr_sim_available": "not_run_epanet_preferred",
+    "wntr_sim_error": null,
+    "wntr_sim_sample_rows": 0,
+    "preferred_engine": "EpanetSimulator"
+  },
+  "tag_mapping": {
+    "total_scada_columns": 43,
+    "verified_exact_matches": 43,
+    "unknown_unmapped": 0
+  }
+}

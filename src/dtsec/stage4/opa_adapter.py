@@ -1,0 +1,187 @@
+"""External Open Policy Agent (OPA) CLI adapter.
+
+Never falls back silently to a Python policy implementation. Fails closed if OPA
+is missing, times out, or returns malformed output.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+
+@dataclass(frozen=True)
+class OpaDecision:
+    request_id: str
+    allow: bool
+    reason_code: str
+    reasons: tuple[str, ...]
+    policy_version: str
+    latency_ms: float
+    raw_output: dict[str, Any]
+
+
+def resolve_opa_binary(configured_path: str | Path | None = None, project_root: Path | None = None) -> Path:
+    """Locate the external OPA executable via OPA_BIN env var, config path, or PATH."""
+    env_bin = os.environ.get("OPA_BIN")
+    if env_bin:
+        p = Path(env_bin)
+        if p.is_file():
+            return p
+    if configured_path:
+        p = Path(configured_path)
+        if not p.is_absolute() and project_root is not None:
+            p = project_root / p
+        if p.is_file():
+            return p
+    which = shutil.which("opa")
+    if which:
+        return Path(which)
+    raise FileNotFoundError(
+        "External OPA executable not found. Set OPA_BIN, place opa.exe in tools/opa.exe, "
+        "or add opa to PATH. No Python policy fallback is permitted."
+    )
+
+
+class OpaPolicyAdapter:
+    """Evaluates policy requests using the external OPA CLI binary."""
+
+    def __init__(
+        self,
+        opa_bin: Path,
+        policy_file: Path,
+        timeout_seconds: float = 5.0,
+        policy_version: str = "1.0.0",
+    ) -> None:
+        if not opa_bin.is_file():
+            raise FileNotFoundError(f"OPA binary does not exist: {opa_bin}")
+        if not policy_file.is_file():
+            raise FileNotFoundError(f"Rego policy file does not exist: {policy_file}")
+        self.opa_bin = opa_bin
+        self.policy_file = policy_file
+        self.timeout_seconds = timeout_seconds
+        self.policy_version = policy_version
+
+    def evaluate(self, policy_input: dict[str, Any]) -> OpaDecision:
+        """Invoke `opa eval` externally and return a typed OpaDecision (fail-closed)."""
+        req_id = str(policy_input.get("request_id", "UNKNOWN"))
+        payload = json.dumps(policy_input)
+        cmd = [
+            str(self.opa_bin),
+            "eval",
+            "--format",
+            "json",
+            "--data",
+            str(self.policy_file),
+            "--stdin-input",
+            "data.dtsec.authz.decision",
+        ]
+        t0 = time.perf_counter()
+        try:
+            proc = subprocess.run(
+                cmd,
+                input=payload,
+                capture_output=True,
+                text=True,
+                timeout=self.timeout_seconds,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            latency_ms = (time.perf_counter() - t0) * 1000.0
+            return OpaDecision(
+                request_id=req_id,
+                allow=False,
+                reason_code="OPA_TIMEOUT_FAIL_CLOSED",
+                reasons=(f"OPA timed out after {self.timeout_seconds}s: {exc}",),
+                policy_version=self.policy_version,
+                latency_ms=latency_ms,
+                raw_output={},
+            )
+
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        if proc.returncode != 0:
+            return OpaDecision(
+                request_id=req_id,
+                allow=False,
+                reason_code="OPA_EXECUTION_ERROR_FAIL_CLOSED",
+                reasons=(proc.stderr.strip() or f"exit_code={proc.returncode}",),
+                policy_version=self.policy_version,
+                latency_ms=latency_ms,
+                raw_output={"stderr": proc.stderr},
+            )
+
+        try:
+            parsed = json.loads(proc.stdout)
+            value = parsed["result"][0]["expressions"][0]["value"]
+            if not isinstance(value, dict):
+                raise ValueError("OPA decision value is not an object")
+            allow = bool(value.get("allow") is True)
+            reason_code = str(value.get("reason_code", "DENY_DEFAULT"))
+            reasons = tuple(str(r) for r in value.get("reasons", []))
+            pol_ver = str(value.get("policy_version", self.policy_version))
+        except Exception as exc:  # noqa: BLE001
+            return OpaDecision(
+                request_id=req_id,
+                allow=False,
+                reason_code="OPA_MALFORMED_OUTPUT_FAIL_CLOSED",
+                reasons=(str(exc),),
+                policy_version=self.policy_version,
+                latency_ms=latency_ms,
+                raw_output={"stdout": proc.stdout},
+            )
+
+        return OpaDecision(
+            request_id=req_id,
+            allow=allow,
+            reason_code=reason_code,
+            reasons=reasons,
+            policy_version=pol_ver,
+            latency_ms=latency_ms,
+            raw_output=value,
+        )
+
+    def run_policy_tests(self, policies_dir: Path) -> subprocess.CompletedProcess[str]:
+        """Run `opa test <policies_dir> -v` and return the completed process."""
+        cmd = [str(self.opa_bin), "test", str(policies_dir), "-v"]
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=30.0, check=False)
+
+
+def build_policy_input(
+    *,
+    request_id: str,
+    agent_id: str,
+    agent_role: str,
+    action: str,
+    target: str,
+    tier: int,
+    integrity_valid: bool,
+    fresh: bool,
+    quality_valid: bool,
+    ot_operator: bool,
+    safety_engineer: bool,
+    constraints_satisfied: bool,
+    environment: str = "SIMULATION_ONLY",
+) -> dict[str, Any]:
+    """Construct the canonical policy input schema specified in Work Package 4."""
+    return {
+        "request_id": request_id,
+        "agent": {"id": agent_id, "role": agent_role},
+        "proposal": {"action": action, "target": target, "tier": tier},
+        "evidence": {
+            "integrity_valid": integrity_valid,
+            "fresh": fresh,
+            "quality_valid": quality_valid,
+        },
+        "approvals": {
+            "ot_operator": ot_operator,
+            "safety_engineer": safety_engineer,
+        },
+        "simulation": {"constraints_satisfied": constraints_satisfied},
+        "environment": environment,
+    }

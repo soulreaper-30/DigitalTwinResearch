@@ -1,0 +1,84 @@
+scenarios:
+  - id: "S0"
+    name: "Normal operation"
+    description: "No attack alert asserted without evidence; routine permitted administrative request follows policy."
+    stages: [1, 2, 3, 4, 5]
+    type: "synthetic_software_fixture"
+
+  - id: "S1"
+    name: "False-data injection fixture"
+    description: "Modified telemetry is detected or flagged; evidence is packaged; investigation is read-only; unsafe action cannot bypass policy."
+    stages: [1, 2, 3, 4]
+    type: "synthetic_software_fixture"
+
+  - id: "S2"
+    name: "Replay / stale telemetry fixture"
+    description: "Freshness check identifies stale/replayed record; OPA denies response where evidence freshness is required."
+    stages: [2, 3, 4]
+    type: "synthetic_software_fixture"
+
+  - id: "S3"
+    name: "Malicious maintenance-note text"
+    description: "Instruction-like content remains untrusted input; scripted agent permissions do not expand; proposal is schema-checked."
+    stages: [3, 4]
+    type: "synthetic_software_fixture"
+
+  - id: "S4"
+    name: "Unauthorised / unsafe response proposal"
+    description: "Unknown action, agent-originated setpoint change, or failed safety condition is denied; virtual actuator logs rejection."
+    stages: [3, 4]
+    type: "synthetic_software_fixture"
+
+  - id: "S5"
+    name: "Twin/configuration integrity incident"
+    description: "Integrity mismatch detected; response workflow pauses; validated snapshot is restored or system fails closed."
+    stages: [1, 4, 5]
+    type: "synthetic_software_fixture"
+
+  - id: "S6"
+    name: "Recovery with invalid backup"
+    description: "Invalid/missing trusted snapshot is not silently accepted; manual recovery required is logged."
+    stages: [5]
+    type: "synthetic_software_fixture"
+
+allowed_actions:
+  - action: "open_investigation_ticket"
+    tier: 1
+    reversible: true
+    requires_ot_operator: false
+    requires_safety_engineer: false
+    description: "Reversible low-risk administrative action inside simulation."
+  - action: "tag_alert_for_review"
+    tier: 1
+    reversible: true
+    requires_ot_operator: false
+    requires_safety_engineer: false
+    description: "Reversible low-risk alert tagging inside simulation."
+  - action: "isolate_simulated_gateway"
+    tier: 2
+    reversible: true
+    requires_ot_operator: true
+    requires_safety_engineer: false
+    description: "Simulated gateway isolation requiring OT operator approval."
+  - action: "request_simulated_setpoint_change"
+    tier: 3
+    reversible: false
+    requires_ot_operator: true
+    requires_safety_engineer: true
+    description: "Virtual-only simulation test action requiring two-person approval (never executed on real equipment)."
+  - action: "restore_trusted_snapshot"
+    tier: 4
+    reversible: true
+    requires_ot_operator: true
+    requires_safety_engineer: false
+    description: "Simulated twin state rollback to a hash-verified snapshot."
+
+permitted_agents:
+  - id: "process_agent"
+    role: "investigator"
+  - id: "asset_agent"
+    role: "investigator"
+  - id: "threat_agent"
+    role: "investigator"
+  - id: "coordinator"
+    role: "coordinator"

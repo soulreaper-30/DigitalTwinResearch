@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "BATADAL_dataset04.csv",
+  "source_image": "https://www.batadal.net/images/Attacks_TrainingDataset2.png",
+  "local_image_path": "data/raw/Attacks_TrainingDataset2.png",
+  "local_image_sha256": "18d21b6404e0384a8e7cb32389282e92c5cf67d9d7509491332a7dc3c4b7e1f3",
+  "transcription_method": "visual_inspection_with_duration_reconciliation",
+  "datetime_format": "%d/%m/%Y %H",
+  "endpoint_convention": "inclusive_both_ends ([start, end])",
+  "note": "Partially labelled development/validation dataset. Total ATT_FLAG==1 rows in CSV is 219 (42+0+60+37+7+73+0); ATT_FLAG==-999 denotes unlabelled rows, NOT confirmed normal.",
+  "events": [
+    {"attack_id": "ATT-01", "start": "13/09/2016 23", "end": "16/09/2016 00", "published_duration_hours": 50, "csv_labeled_hours": 42},
+    {"attack_id": "ATT-02", "start": "26/09/2016 11", "end": "27/09/2016 10", "published_duration_hours": 24, "csv_labeled_hours": 0},
+    {"attack_id": "ATT-03", "start": "09/10/2016 09", "end": "11/10/2016 20", "published_duration_hours": 60, "csv_labeled_hours": 60},
+    {"attack_id": "ATT-04", "start": "29/10/2016 19", "end": "02/11/2016 16", "published_duration_hours": 94, "csv_labeled_hours": 37},
+    {"attack_id": "ATT-05", "start": "26/11/2016 17", "end": "29/11/2016 04", "published_duration_hours": 60, "csv_labeled_hours": 7},
+    {"attack_id": "ATT-06", "start": "06/12/2016 07", "end": "10/12/2016 04", "published_duration_hours": 94, "csv_labeled_hours": 73},
+    {"attack_id": "ATT-07", "start": "14/12/2016 15", "end": "19/12/2016 04", "published_duration_hours": 110, "csv_labeled_hours": 0}
+  ]
+}

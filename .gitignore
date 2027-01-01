@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw and large derived data (preserve locally, do not commit)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Local tool binaries (OPA etc.)
+tools/*
+!tools/.gitkeep
+*.exe
+
+# Logs and temporary artifacts
+artifacts/logs/*.jsonl
+artifacts/logs/*.log
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.env

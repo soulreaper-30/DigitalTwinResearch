@@ -117,7 +117,7 @@ def generate_all_v2_1_1_figures(cfg: dict[str, Any], run_id: str) -> dict[str, A
     ax1.plot([], [], color="#c53030", lw=1.8, label="Pumps (11)")
     ax1.plot([], [], color="#d69e2e", lw=1.8, label="Valves (4)")
     ax1.set_title(f"(a) Physical C-Town ({s1_sum['physical_assets']} assets, {s1_sum['physical_edges']} edges)")
-    ax1.set_xlabel("Model X"); ax1.set_ylabel("Model Y"); ax1.legend(loc="best", fontsize=6.6); ax1.grid(True, ls="--", alpha=0.25)
+    ax1.set_xlabel("Model X"); ax1.set_ylabel("Model Y"); ax1.tick_params(axis="x", labelrotation=25, labelsize=7.4); ax1.legend(loc="best", fontsize=6.6); ax1.grid(True, ls="--", alpha=0.25)
 
     ax2.axis("off"); ax2.set_xlim(0, 5); ax2.set_ylim(0, 5)
     cpos = {"PLC1": (0.7, 4.1), "PLC2": (0.7, 3.2), "PLC3": (0.7, 2.3), "PLC5": (0.7, 1.4), "PLC6": (0.7, 0.5),
@@ -282,8 +282,9 @@ def generate_all_v2_1_1_figures(cfg: dict[str, Any], run_id: str) -> dict[str, A
     ax2.axhline(lb["supervisory_target_ms"], color="#c53030", ls="--", lw=1.2, label=f"Project target ({lb['supervisory_target_ms']:.0f} ms)")
     ax2.set_xticks(xm); ax2.set_xticklabels(modes, fontsize=8.0)
     ax2.set_ylabel("End-to-End Full Config D Latency (ms)")
+    ax2.set_ylim(0, max(p99s) * 1.28)
     ax2.set_title(f"(b) Fair End-to-End Latency ({cli_m['measured_reps']} reps, {cli_m['warmup_reps']} warm-up)")
-    ax2.legend(fontsize=6.8); ax2.grid(axis="y", ls="--", alpha=0.3)
+    ax2.legend(fontsize=6.8, loc="upper right"); ax2.grid(axis="y", ls="--", alpha=0.3)
     fig.suptitle(f"Fig. 7 — Stage 4 Zero-Trust Ablation (a) & Fair Full Configuration D Latency (b) (V2.1.1, {run_id})", fontweight="bold", y=1.02)
     m = _save_multi(fig, out_dir, "fig7_stage4_ablation")
     m.update({
@@ -313,8 +314,8 @@ def generate_all_v2_1_1_figures(cfg: dict[str, Any], run_id: str) -> dict[str, A
         ax2.bar(xs - 0.16, [s["min_tank_m"] for s in ok_sc], 0.32, label="Min tank level (m)", color="#2b6cb0")
         ax2.bar(xs + 0.16, [s["max_tank_m"] for s in ok_sc], 0.32, label="Max tank level (m)", color="#2f855a")
         ax2.set_xticks(xs); ax2.set_xticklabels([s["scenario"].replace("_", "\n") for s in ok_sc], fontsize=7.4)
-        ax2.set_ylabel("Tank Pressure Head (m)"); ax2.set_title("(b) Real WNTR/EPANET 2 h Probe")
-        ax2.legend(fontsize=7.0); ax2.grid(axis="y", ls="--", alpha=0.3)
+        ax2.set_ylabel("Tank Pressure Head (m)"); ax2.set_ylim(0, 6.8); ax2.set_title("(b) Real WNTR/EPANET 2 h Probe")
+        ax2.legend(fontsize=7.0, loc="upper center", ncol=2); ax2.grid(axis="y", ls="--", alpha=0.3)
     fig.suptitle(f"Fig. 8 — Reduced-Order Safety Envelope (a) & C-Town EPANET Feasibility Probe (b) (V2.1.1, {run_id})", fontweight="bold", y=1.02)
     m = _save_multi(fig, out_dir, "fig8_safety_envelope")
     m.update({
@@ -330,29 +331,29 @@ def generate_all_v2_1_1_figures(cfg: dict[str, Any], run_id: str) -> dict[str, A
     au_p = m_dir / "stage5_v2_1_1_durable_audit_checks.csv"
     t4df = pd.read_csv(t4_p); crdf = pd.read_csv(cr_p); audf = pd.read_csv(au_p)
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.2, 4.9), gridspec_kw={"width_ratios": [1.35, 1.0, 1.0], "wspace": 0.42})
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.4, 5.3), gridspec_kw={"width_ratios": [1.25, 0.95, 1.0], "wspace": 0.68})
     t4_colors = ["#2f855a" if (r["restored_consistent"] and r["pass"]) else ("#2b6cb0" if (not r["state_mutated"] and r["pass"]) else "#c53030") for _, r in t4df.iterrows()]
     ax1.barh(t4df["case_id"], t4df["pass"].astype(int) * 100, color=t4_colors)
     ax1.set_yticks(np.arange(len(t4df))); ax1.set_yticklabels(t4df["case_id"], fontsize=5.8)
-    ax1.invert_yaxis(); ax1.set_xlim(0, 118); ax1.set_xlabel("Expected Verdict (%)")
+    ax1.invert_yaxis(); ax1.set_xlim(0, 114); ax1.set_xlabel("Expected Verdict (%)")
     ax1.set_title(f"(a) Integrated Tier 4 ({int(t4df['pass'].sum())}/{len(t4df)})")
     p_rest = mpatches.Patch(color="#2f855a", label="Restored")
     p_zero = mpatches.Patch(color="#2b6cb0", label="Denied / 0 mut.")
-    ax1.legend(handles=[p_rest, p_zero], fontsize=6.2, loc="lower right"); ax1.grid(axis="x", ls="--", alpha=0.3)
+    ax1.legend(handles=[p_rest, p_zero], fontsize=6.4, loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.14)); ax1.grid(axis="x", ls="--", alpha=0.3)
 
     cr_cols = ["#2f855a" if r["actual_committed"] else "#dd6b20" for _, r in crdf.iterrows()]
     ax2.barh(crdf["case"], crdf["pass"].astype(int) * 100, color=cr_cols)
-    ax2.set_yticks(np.arange(len(crdf))); ax2.set_yticklabels(crdf["case"], fontsize=6.6)
-    ax2.invert_yaxis(); ax2.set_xlim(0, 118); ax2.set_xlabel("Pass (%)")
+    ax2.set_yticks(np.arange(len(crdf))); ax2.set_yticklabels(crdf["case"], fontsize=6.5)
+    ax2.invert_yaxis(); ax2.set_xlim(0, 114); ax2.set_xlabel("Pass (%)")
     ax2.set_title(f"(b) OS Crash/Restart ({int(crdf['pass'].sum())}/{len(crdf)})")
     p_com = mpatches.Patch(color="#2f855a", label="Committed")
     p_rb = mpatches.Patch(color="#dd6b20", label="Rolled back")
-    ax2.legend(handles=[p_com, p_rb], fontsize=6.2, loc="lower right"); ax2.grid(axis="x", ls="--", alpha=0.3)
+    ax2.legend(handles=[p_com, p_rb], fontsize=6.4, loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.14)); ax2.grid(axis="x", ls="--", alpha=0.3)
 
     au_cols = ["#2f855a" if p else "#c53030" for p in audf["pass"]]
     ax3.barh(audf["case"], audf["pass"].astype(int) * 100, color=au_cols)
-    ax3.set_yticks(np.arange(len(audf))); ax3.set_yticklabels(audf["case"], fontsize=6.0)
-    ax3.invert_yaxis(); ax3.set_xlim(0, 118); ax3.set_xlabel("Pass (%)")
+    ax3.set_yticks(np.arange(len(audf))); ax3.set_yticklabels(audf["case"], fontsize=5.9)
+    ax3.invert_yaxis(); ax3.set_xlim(0, 114); ax3.set_xlabel("Pass (%)")
     ax3.set_title(f"(c) Durable Audit ({int(audf['pass'].sum())}/{len(audf)})")
     ax3.grid(axis="x", ls="--", alpha=0.3)
 

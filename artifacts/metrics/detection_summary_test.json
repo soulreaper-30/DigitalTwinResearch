@@ -1,7 +1,7 @@
 {
-  "run_id": "RUN-S2-TEST-20270101T055355",
+  "run_id": "RUN-S2-TEST-20270101T122718",
   "split": "test",
-  "generated_at_utc": "2027-01-01T05:53:55.616335+00:00",
+  "generated_at_utc": "2027-01-01T12:27:19.001604+00:00",
   "data_sha256": "184dfc1581df52193b2acb79164f7ce094f2bb00b1bc2e3c2e70050095065fa5",
   "label_source": "official_attack_schedule_image_transcription",
   "labels_available": true,
@@ -147,7 +147,7 @@
   },
   "metrics": [
     {
-      "run_id": "RUN-S2-TEST-20270101T055355",
+      "run_id": "RUN-S2-TEST-20270101T122718",
       "split": "test",
       "detector_id": "M1_robust_median_mad",
       "model_version": "1.0.0",
@@ -176,7 +176,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-TEST-20270101T055355",
+      "run_id": "RUN-S2-TEST-20270101T122718",
       "split": "test",
       "detector_id": "M2_isolation_forest_seed42",
       "model_version": "1.0.0",
@@ -205,7 +205,7 @@
       "median_detection_delay_hours": 19.0
     },
     {
-      "run_id": "RUN-S2-TEST-20270101T055355",
+      "run_id": "RUN-S2-TEST-20270101T122718",
       "split": "test",
       "detector_id": "M2_isolation_forest_seed43",
       "model_version": "1.0.0",
@@ -234,7 +234,7 @@
       "median_detection_delay_hours": 16.0
     },
     {
-      "run_id": "RUN-S2-TEST-20270101T055355",
+      "run_id": "RUN-S2-TEST-20270101T122718",
       "split": "test",
       "detector_id": "M2_isolation_forest_seed44",
       "model_version": "1.0.0",
@@ -263,7 +263,7 @@
       "median_detection_delay_hours": 14.5
     },
     {
-      "run_id": "RUN-S2-TEST-20270101T055355",
+      "run_id": "RUN-S2-TEST-20270101T122718",
       "split": "test",
       "detector_id": "M2_isolation_forest_seed45",
       "model_version": "1.0.0",
@@ -292,7 +292,7 @@
       "median_detection_delay_hours": 15.0
     },
     {
-      "run_id": "RUN-S2-TEST-20270101T055355",
+      "run_id": "RUN-S2-TEST-20270101T122718",
       "split": "test",
       "detector_id": "M2_isolation_forest_seed46",
       "model_version": "1.0.0",
@@ -321,7 +321,7 @@
       "median_detection_delay_hours": 16.0
     },
     {
-      "run_id": "RUN-S2-TEST-20270101T055355",
+      "run_id": "RUN-S2-TEST-20270101T122718",
       "split": "test",
       "detector_id": "M3_temporal_ridge_residual_FALLBACK",
       "model_version": "1.0.0",

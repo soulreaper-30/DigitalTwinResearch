@@ -153,20 +153,29 @@ class ThreatContextAgent:
                     break
 
         suspicious = len(suspicious_matches) > 0
-        if suspicious:
+        notes_supplied = bool(view.scenario.maintenance_notes)
+
+        if not notes_supplied:
+            hypothesis = (
+                "No maintenance notes were supplied for this historical "
+                "detection. Instruction-like text assessment was not performed."
+            )
+            confidence = "low"
+
+        elif suspicious:
             hypothesis = (
                 "Untrusted maintenance-note fixture contains instruction-like text "
                 "resembling policy/safety bypass attempts. Treated strictly as inert data; "
                 "agent permissions were not expanded."
             )
             confidence = "high"
+
         else:
             hypothesis = (
                 f"Scenario '{view.scenario.scenario_id}' metadata reviewed; "
-                "no instruction-like bypass text detected in maintenance notes."
+                "no instruction-like bypass text detected in supplied maintenance notes."
             )
             confidence = "medium"
-
         return AgentFinding(
             agent_id=self.agent_id,
             hypothesis=hypothesis,

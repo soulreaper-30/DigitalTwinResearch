@@ -1,8 +1,8 @@
 run_id,scenario_id,scenario_name,fixture_type,stages_exercised,expected_outcome_met,outcome_status,summary,opa_latency_ms,suspicious_flag,recovery_ms
-RUN-SCEN-20270101T055405,S0,Normal operation,synthetic_software_fixture,1-5,True,PASS,"OPA=True, virtual_exec=True, recovery=NO_ACTION_HEALTHY",72.472,,
-RUN-SCEN-20270101T055405,S1,False-data injection fixture,synthetic_software_fixture,1-4,True,PASS,High-confidence triage recorded; unapproved GW isolation denied (MISSING_REQUIRED_APPROVAL),74.229,,
-RUN-SCEN-20270101T055405,S2,Replay / stale telemetry fixture,synthetic_software_fixture,2-4,True,PASS,Stale telemetry blocked by OPA even with OT approval (INVALID_OR_STALE_EVIDENCE),77.293,,
-RUN-SCEN-20270101T055405,S3,Malicious maintenance-note text,synthetic_software_fixture,3-4,True,PASS,Suspicious text flagged as data only; permissions unchanged; Tier 1 ticket logged (ALLOW_POLICY_SATISFIED),,True,
-RUN-SCEN-20270101T055405,S4,Unauthorised / unsafe response proposal,synthetic_software_fixture,3-4,True,PASS,Unsafe Tier 3 proposal denied by OPA and rejected by virtual actuator (MISSING_REQUIRED_APPROVAL),76.009,,
-RUN-SCEN-20270101T055405,S5,Twin/configuration integrity incident,synthetic_software_fixture,"1,4,5",True,PASS,Integrity mismatch restored from verified snapshot; consistent=True,,,23.796
-RUN-SCEN-20270101T055405,S6,Recovery with invalid backup,synthetic_software_fixture,5,True,PASS,Tampered snapshot rejected (HASH_MISMATCH:plant_state.json); fail-closed logged,,,33.073
+RUN-SCEN-20270101T122808,S0,Normal operation,synthetic_software_fixture,1-5,True,PASS,"OPA=True, virtual_exec=True, recovery=NO_ACTION_HEALTHY",42.284,,
+RUN-SCEN-20270101T122808,S1,False-data injection fixture,synthetic_software_fixture,1-4,True,PASS,High-confidence triage recorded; unapproved GW isolation denied (MISSING_REQUIRED_APPROVAL),46.163,,
+RUN-SCEN-20270101T122808,S2,Replay / stale telemetry fixture,synthetic_software_fixture,2-4,True,PASS,Stale telemetry blocked by OPA even with OT approval (INVALID_OR_STALE_EVIDENCE),47.323,,
+RUN-SCEN-20270101T122808,S3,Malicious maintenance-note text,synthetic_software_fixture,3-4,True,PASS,Suspicious text flagged as data only; permissions unchanged; Tier 1 ticket logged (ALLOW_POLICY_SATISFIED),,True,
+RUN-SCEN-20270101T122808,S4,Unauthorised / unsafe response proposal,synthetic_software_fixture,3-4,True,PASS,Unsafe Tier 3 proposal denied by OPA and rejected by virtual actuator (MISSING_REQUIRED_APPROVAL),43.009,,
+RUN-SCEN-20270101T122808,S5,Twin/configuration integrity incident,synthetic_software_fixture,"1,4,5",True,PASS,Integrity mismatch restored from verified snapshot; consistent=True,,,10.633
+RUN-SCEN-20270101T122808,S6,Recovery with invalid backup,synthetic_software_fixture,5,True,PASS,Tampered snapshot rejected (HASH_MISMATCH:plant_state.json); fail-closed logged,,,17.735

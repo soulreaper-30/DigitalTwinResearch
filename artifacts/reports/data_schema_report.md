@@ -1,6 +1,6 @@
 # BATADAL Dataset Schema & Integrity Audit Report
 
-- **Generated (UTC):** 2027-01-01T05:53:48.752827+00:00
+- **Generated (UTC):** 2027-01-01T12:27:13.829408+00:00
 - **Official source:** https://www.batadal.net/data.html
 - **Manifest present:** `True`
 - **Cleaning policy:** No rows dropped, interpolated, or silently modified during audit.

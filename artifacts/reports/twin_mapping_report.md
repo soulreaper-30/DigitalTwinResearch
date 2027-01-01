@@ -1,6 +1,6 @@
 # Digital-Twin Reference Model & Stage 1 Mapping Report
 
-- **Generated (UTC):** 2027-01-01T05:53:50.463671+00:00
+- **Generated (UTC):** 2027-01-01T12:27:15.242329+00:00
 - **INP model:** `D:\DigitalTwinResearch\data\raw\CTOWN.INP` (SHA-256: `9198b0bb43f551b29bfb550e206ff95f1df220118fc0068c7f130cec78d58d9e`)
 - **Asset graph SHA-256:** `99f915f4ff2e8d5f3c2dd5abda9ef6772f9f63d84f2cb4258e9eed80c644a862`
 - **WNTR version:** `1.5.0`

@@ -1,0 +1,30 @@
+{
+  "split": "test",
+  "available_detection_records": 913,
+  "records_after_detector_filter": 913,
+  "records_processed": 913,
+  "limit": 0,
+  "detector_counts": {
+    "M2_isolation_forest_seed42": 30,
+    "M3_temporal_ridge_residual_FALLBACK": 883
+  },
+  "asset_audit": {
+    "inventory_assets": 411,
+    "network_edges": 444,
+    "tag_mapping_rows": 43,
+    "verified_exact_mappings": 43,
+    "ignored_or_unverified_mappings": 0
+  },
+  "asset_snapshots_loaded": 411,
+  "mapped_tag_count": 43,
+  "records_without_feature_attribution": 30,
+  "records_with_unmapped_features": 0,
+  "suspicious_note_flags": 0,
+  "maintenance_notes_supplied": false,
+  "ground_truth_labels_supplied_to_agents": false,
+  "cryptographic_signature_verification": false,
+  "live_freshness_asserted": false,
+  "proposal_execution": false,
+  "csv_output": "D:\\DigitalTwinResearch\\artifacts\\metrics\\stage3_batadal_investigations_test_all.csv",
+  "jsonl_output": "D:\\DigitalTwinResearch\\artifacts\\logs\\stage3_batadal_findings_test_all.jsonl"
+}

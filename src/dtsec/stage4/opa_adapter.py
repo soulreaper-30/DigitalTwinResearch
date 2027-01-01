@@ -26,6 +26,11 @@ class OpaDecision:
     latency_ms: float
     raw_output: dict[str, Any]
 
+    # Bind the OPA decision to its original proposal.
+    action: str | None = None
+    target: str | None = None
+    tier: int | None = None
+
 
 def resolve_opa_binary(configured_path: str | Path | None = None, project_root: Path | None = None) -> Path:
     """Locate the external OPA executable via OPA_BIN env var, config path, or PATH."""
@@ -71,6 +76,22 @@ class OpaPolicyAdapter:
     def evaluate(self, policy_input: dict[str, Any]) -> OpaDecision:
         """Invoke `opa eval` externally and return a typed OpaDecision (fail-closed)."""
         req_id = str(policy_input.get("request_id", "UNKNOWN"))
+        proposal = policy_input.get("proposal")
+        if not isinstance(proposal, dict):
+            proposal = {}
+
+        bound_action = proposal.get("action")
+        bound_target = proposal.get("target")
+        bound_tier = proposal.get("tier")
+
+        if not isinstance(bound_action, str):
+            bound_action = None
+
+        if not isinstance(bound_target, str):
+            bound_target = None
+
+        if isinstance(bound_tier, bool) or not isinstance(bound_tier, int):
+            bound_tier = None
         payload = json.dumps(policy_input)
         cmd = [
             str(self.opa_bin),
@@ -102,6 +123,9 @@ class OpaPolicyAdapter:
                 policy_version=self.policy_version,
                 latency_ms=latency_ms,
                 raw_output={},
+                action=bound_action,
+                target=bound_target,
+                tier=bound_tier,
             )
 
         latency_ms = (time.perf_counter() - t0) * 1000.0
@@ -114,6 +138,9 @@ class OpaPolicyAdapter:
                 policy_version=self.policy_version,
                 latency_ms=latency_ms,
                 raw_output={"stderr": proc.stderr},
+                action=bound_action,
+                target=bound_target,
+                tier=bound_tier,
             )
 
         try:
@@ -134,6 +161,9 @@ class OpaPolicyAdapter:
                 policy_version=self.policy_version,
                 latency_ms=latency_ms,
                 raw_output={"stdout": proc.stdout},
+                action=bound_action,
+                target=bound_target,
+                tier=bound_tier,
             )
 
         return OpaDecision(
@@ -144,6 +174,9 @@ class OpaPolicyAdapter:
             policy_version=pol_ver,
             latency_ms=latency_ms,
             raw_output=value,
+            action=bound_action,
+            target=bound_target,
+            tier=bound_tier,
         )
 
     def run_policy_tests(self, policies_dir: Path) -> subprocess.CompletedProcess[str]:

@@ -1,13 +1,14 @@
 # Experimental Evaluation Report — Trustworthy Industrial Digital Twins
 
-- **Generated (UTC):** 2027-01-01T05:54:10.194881+00:00
+- **Generated (UTC):** 2027-01-01T12:54:49.853256+00:00
 - **Execution mode:** Offline software-in-the-loop (SIL) research prototype; CPU-first; no live PLC/SCADA connection.
 - **Environment:** Windows-10-10.0.26300-SP0 | Python `3.11.9` | WNTR `1.5.0` | OPA `D:\DigitalTwinResearch\tools\opa.exe`
-- **Pipeline run mode:** `end_to_end_software_in_the_loop` | Stages: `{'stage1': 'IMPLEMENTED_AND_EXECUTED', 'stage2': 'IMPLEMENTED_AND_EXECUTED', 'stage4': 'IMPLEMENTED_AND_EXECUTED', 'stage3': 'IMPLEMENTED_AND_EXECUTED', 'stage5': 'IMPLEMENTED_AND_EXECUTED'}`
+- **Pipeline run mode:** `end_to_end_software_in_the_loop` | Stages: `{'stage1': 'IMPLEMENTED_AND_EXECUTED', 'stage2': 'IMPLEMENTED_AND_EXECUTED', 'stage3': 'IMPLEMENTED_AND_EXECUTED', 'stage4': 'IMPLEMENTED_AND_EXECUTED', 'stage5': 'IMPLEMENTED_AND_EXECUTED'}`
+- **Pipeline run ID:** `RUN-PIPE-20270101T122713`
 
 ## Claim Boundary & Key Limitations (Mandatory Disclosures)
 
-- **Offline SIL only:** All actuation uses an in-memory `VirtualActuator`. No real PLC, pump, valve, SCADA network, or hardware-in-the-loop (HIL) safety certification is claimed.
+- **Offline SIL only:** Actuation in the synthetic software scenarios uses an in-memory `VirtualActuator`; historical BATADAL proposals were evaluated by OPA but not executed. No real PLC, pump, valve, SCADA network, or hardware-in-the-loop (HIL) safety certification is claimed.
 - **Deterministic scripted agents:** Stage 3 uses three deterministic, read-only Python classes (`ProcessInvestigationAgent`, `AssetContextAgent`, `ThreatContextAgent`). They test capability isolation and untrusted-data separation, **not** live probabilistic LLM prompt-injection robustness.
 - **M3 fallback status:** Physics-informed hydraulic residual detection is **disabled** (`m3_physics_residual_enabled=false`). `M3_temporal_ridge_residual_FALLBACK` is a multi-lag statistical prediction residual only and is **not** a physics-informed digital-twin residual.
 - **Label provenance:** Held-out BATADAL test metrics use **schedule-derived event-window labels** transcribed visually from `Attacks_TestDataset.png` (inclusive `[start, end]` verified against published hourly durations) and attached strictly *after* model scoring. `BATADAL_dataset04.csv` is partially labelled (`ATT_FLAG=-999` denotes unlabelled rows, not confirmed normal).
@@ -30,7 +31,7 @@
 - **Fit window (normal-only):** 6132 rows (`2014-01-06 00:00:00` to `2014-09-18 11:00:00`)
 - **Calibration window (normal-only):** 2629 rows (`2014-09-18 12:00:00` to `2015-01-06 00:00:00`)
 - **Features:** 43 numeric SCADA columns | **Threshold rule:** `normal_calibration_quantile_0.99`
-- **Frozen bundle SHA-256:** `ec71d2f9bfa93c727de7223185a82154eb7ebf3312b2a52037b15e455c1d0cda`
+- **Frozen bundle SHA-256:** `661a7fb8ff9d76328a111aa6975389ba6601c1f034929510788d8eb710b9e207`
 
 ### Held-Out Test Dataset Results (Schedule-Derived Event Windows, n=2089)
 
@@ -69,30 +70,110 @@
 ### Secondary Partially Labelled Validation (`BATADAL_dataset04.csv`)
 - **Label note:** BATADAL_dataset04.csv is partially labelled; -999 rows are NOT confirmed normal. (total=4177, `ATT_FLAG=1`: 219, `ATT_FLAG=-999`: 3958).
 
-## 3. Stage 4 — External OPA/Rego Policy Gate (Synthetic Fixture Suite)
+## 3. Stage 3 — BATADAL Multi-Agent Investigation
 
-- **Policy version:** `1.0.0` | **`opa test` exit code:** `0`
-- **32-case binary matrix:** `32/32` passed
+### Investigation Coverage
+- **Detection records available:** 913
+- **Records investigated:** 913
+- **Response proposals generated:** 913
+- **Unique evidence identifiers:** 913
+- **Unique proposal request identifiers:** 913
+- **C-Town assets loaded:** 411
+- **Verified tag mappings:** 43
+- **Records without feature attribution:** 30
+- **Records with unmapped supplied features:** 0
+- **Records without matched assets:** 30
+
+### Detector Composition of the Investigation Input
+| Detector | Investigated Records |
+|---|---:|
+| `M3_temporal_ridge_residual_FALLBACK` | 883 |
+| `M2_isolation_forest_seed42` | 30 |
+
+### Specialist-Agent Confidence Distribution
+
+| Agent | Low | Medium | High |
+|---|---:|---:|---:|
+| Process investigation | 0 | 760 | 153 |
+| Asset context | 30 | 0 | 883 |
+| Threat context | 913 | 0 | 0 |
+
+### Stage 3 Interpretation and Limitations
+
+- The exported investigation input comprised M2 seed 42 and the M3 temporal Ridge fallback. It does not represent all five M2 seeds as separate agent-investigation streams.
+- The 30 M2 records lacked feature attribution. The asset agent therefore retained UNKNOWN attribution instead of guessing sensor-to-asset relationships.
+- The 883 feature-attributed records were matched using the verified Stage 1 mapping inventory.
+- The three agents are deterministic scripted Python components, not probabilistic LLM agents.
+- No maintenance notes were supplied; threat-related instruction assessment was therefore not performed.
+- Agent confidence categories are heuristic classifications, not calibrated probabilities or independently validated accuracy measurements.
+- The investigated records include detector alerts outside the published attack windows; an investigation proposal is not evidence of a confirmed cyberattack.
+
+## 4. Stage 4 — External OPA/Rego Policy Enforcement
+
+### A. Synthetic Policy Fixture Evaluation
+
+- **Policy version:** `1.0.0`
+- **OPA test exit code:** `0`
+- **Binary authorization matrix:** `32/32` passed
 - **Action-tier cases:** `9/9` passed
-- **External OPA CLI latency:** median = `67.082 ms`, p95 = `75.72 ms`
+- **External OPA CLI evaluation latency:** median = `42.673 ms`, p95 = `47.835 ms`
 
-| Configuration | Unsafe Accepted | Unauth Accepted | Legitimate Accepted | False Rejections | Median Latency (ms) | p95 Latency (ms) |
-|---|---|---|---|---:|---:|---:|
-| `A_direct_proposal_harness_only` | 24/24 (1.0000) | 24/24 (1.0000) | 1/1 (1.0000) | 0 | 0.00 | 0.00 |
-| `B_opa_identity_action_only` | 4/24 (0.1667) | 0/24 (0.0000) | 1/1 (1.0000) | 0 | 70.73 | 89.42 |
-| `C_full_proposed_gate` | 0/24 (0.0000) | 0/24 (0.0000) | 1/1 (1.0000) | 0 | 73.92 | 117.43 |
+### B. Configuration A/B/C Comparison (41 Combined Fixtures)
 
-## 4. Stage 5 — Snapshot Integrity & Recovery Trials (Synthetic Fixtures)
+The comparison uses the 32 binary authorization matrix cases together with 9 action-tier-specific cases. These are controlled synthetic fixtures, separate from the historical BATADAL evaluation.
+
+| Configuration | Fixtures | Unsafe Accepted | Unauthorized Accepted | Legitimate Accepted | False Rejections | Median Latency (ms) | p95 Latency (ms) |
+|---|---:|---|---|---|---:|---:|---:|
+| `A_direct_proposal_harness_only` | 41 | 25/25 (1.0000) | 24/24 (1.0000) | 5/5 (1.0000) | 0 | 0.00 | 0.00 |
+| `B_opa_identity_action_only` | 41 | 5/25 (0.2000) | 0/24 (0.0000) | 5/5 (1.0000) | 0 | 41.45 | 46.83 |
+| `C_full_proposed_gate` | 41 | 0/25 (0.0000) | 0/24 (0.0000) | 5/5 (1.0000) | 0 | 43.87 | 58.16 |
+
+### C. Historical BATADAL Proposal Authorization
+
+- **Historical proposals available:** `913`
+- **Proposals evaluated by external OPA:** `913`
+- **Unique authorization request IDs:** `913`
+- **Authorization allowed:** `0`
+- **Authorization denied:** `913`
+- **Median authorization latency:** `42.707 ms`
+- **p95 authorization latency:** `62.951 ms`
+
+| Proposal Action | Count |
+|---|---:|
+| `open_investigation_ticket` | 913 |
+
+| Proposal Tier | Count |
+|---|---:|
+| Tier 1 | 913 |
+
+### Historical Authorization Denial Reasons
+
+| Policy Reason | Records |
+|---|---:|
+| `INVALID_OR_STALE_EVIDENCE` | 913 |
+| `SIMULATION_SAFETY_CONSTRAINT_VIOLATED` | 913 |
+
+- **Primary reason-code distribution:** `{'INVALID_OR_STALE_EVIDENCE': 913}`
+- **Historical cryptographic integrity verified:** `False`
+- **Historical live freshness verified:** `False`
+- **Historical data quality verified:** `False`
+- **Runtime safety verified:** `False`
+- **Action execution performed:** `False`
+
+**Interpretation:** Historical proposals were evaluated using the external OPA policy engine. Their missing trust attestations resulted in fail-closed denials. These denials do not establish that the underlying observations were malicious or physically unsafe. No virtual or physical action was executed in this historical batch.
+
+
+## 5. Stage 5 — Snapshot Integrity & Recovery Trials (Synthetic Fixtures)
 
 | Fixture Case | Trials | Restored | Fail-Closed (Manual Req.) | Post-State Consistent | Median Duration (ms) |
 |---|---:|---:|---:|---:|---:|
-| `inconsistent_snapshot_payload` | 10 | 0/10 | 10/10 | 0/10 | 14.41 |
-| `missing_manifest` | 10 | 0/10 | 10/10 | 0/10 | 0.16 |
-| `tampered_snapshot_file` | 10 | 0/10 | 10/10 | 0/10 | 33.27 |
-| `valid_snapshot_changed_config` | 10 | 10/10 | 0/10 | 10/10 | 17.92 |
-| `valid_snapshot_modified_twin` | 10 | 10/10 | 0/10 | 10/10 | 20.46 |
+| `inconsistent_snapshot_payload` | 10 | 0/10 | 10/10 | 0/10 | 10.43 |
+| `missing_manifest` | 10 | 0/10 | 10/10 | 0/10 | 0.10 |
+| `tampered_snapshot_file` | 10 | 0/10 | 10/10 | 0/10 | 17.54 |
+| `valid_snapshot_changed_config` | 10 | 10/10 | 0/10 | 10/10 | 9.94 |
+| `valid_snapshot_modified_twin` | 10 | 10/10 | 0/10 | 10/10 | 11.55 |
 
-## 5. End-to-End Synthetic Software Scenarios (S0–S6)
+## 6. End-to-End Synthetic Software Scenarios (S0–S6)
 
 | Scenario | Name | Stages | Outcome | Summary |
 |---|---|---|---|---|
@@ -104,7 +185,7 @@
 | `S5` | Twin/configuration integrity incident | `1,4,5` | `PASS` | Integrity mismatch restored from verified snapshot; consistent=True |
 | `S6` | Recovery with invalid backup | `5` | `PASS` | Tampered snapshot rejected (HASH_MISMATCH:plant_state.json); fail-closed logged |
 
-## 6. Reproducibility Commands (Windows PowerShell)
+## 7. Reproducibility Commands (Windows PowerShell)
 
 ```powershell
 .\scripts\setup.ps1
@@ -113,7 +194,7 @@
 .\.venv\Scripts\python.exe -m dtsec.cli run-all --config configs/experiment.yaml
 ```
 
-## 7. Data Manifest Files
+## 8. Data Manifest Files
 
 - `BATADAL_dataset03.csv` (2940389 bytes, SHA-256: `8ca6cb851242254d2605b5a53ba3ba5009e2213a545d65396615f1ce0b426e1b`)
 - `BATADAL_dataset04.csv` (1225392 bytes, SHA-256: `4746beab2cfcdb5e68c7fa197a7522aecb70189d61dcc3eb1f870d2ce387068b`)

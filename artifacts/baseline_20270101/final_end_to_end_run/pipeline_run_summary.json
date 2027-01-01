@@ -1,0 +1,59 @@
+{
+  "run_id": "RUN-PIPE-20270101T122713",
+  "started_at_utc": "2027-01-01T12:27:13.644099+00:00",
+  "run_mode": "end_to_end_software_in_the_loop",
+  "stages_requested": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "stage_statuses": {
+    "stage1": "IMPLEMENTED_AND_EXECUTED",
+    "stage2": "IMPLEMENTED_AND_EXECUTED",
+    "stage3": "IMPLEMENTED_AND_EXECUTED",
+    "stage4": "IMPLEMENTED_AND_EXECUTED",
+    "stage5": "IMPLEMENTED_AND_EXECUTED"
+  },
+  "stage3_batadal": {
+    "records_available": 913,
+    "records_processed": 913,
+    "proposals_generated": 913,
+    "detector_counts": {
+      "M2_isolation_forest_seed42": 30,
+      "M3_temporal_ridge_residual_FALLBACK": 883
+    },
+    "assets_loaded": 411,
+    "verified_mappings": 43,
+    "records_without_feature_attribution": 30,
+    "ground_truth_labels_supplied": false,
+    "cryptographic_signature_verified": false,
+    "live_freshness_asserted": false
+  },
+  "stage4_validation": {
+    "policy_matrix_passed": 32,
+    "policy_matrix_total": 32,
+    "tier_cases_passed": 9,
+    "tier_cases_total": 9,
+    "historical_proposals_processed": 913,
+    "historical_proposals_allowed": 0,
+    "historical_proposals_denied": 913,
+    "historical_fail_closed": true,
+    "unique_request_ids": 913,
+    "median_opa_latency_ms": 42.707,
+    "p95_opa_latency_ms": 62.951,
+    "action_execution_performed": false
+  },
+  "stage5_validation": {
+    "synthetic_scenarios_total": 7,
+    "synthetic_scenarios_passed": 7,
+    "stage5_scenarios_total": 3,
+    "stage5_scenarios_passed": 3,
+    "recovery_trials": 50,
+    "recovery_outcomes_validated": true,
+    "validation_environment": "SYNTHETIC_SOFTWARE_IN_THE_LOOP",
+    "physical_plant_execution": false
+  },
+  "finished_at_utc": "2027-01-01T12:28:10.119274+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "split": "test",
+  "available_proposals": 913,
+  "proposals_processed": 913,
+  "unique_request_ids": 913,
+  "allowed": 0,
+  "denied": 913,
+  "deny_reason_counts": {
+    "INVALID_OR_STALE_EVIDENCE": 913
+  },
+  "median_opa_latency_ms": 42.707,
+  "p95_opa_latency_ms": 62.951,
+  "historical_integrity_verified": false,
+  "historical_live_freshness_verified": false,
+  "historical_quality_verified": false,
+  "runtime_safety_verified": false,
+  "action_execution_performed": false,
+  "opa_binary": "D:\\DigitalTwinResearch\\tools\\opa.exe",
+  "policy_file": "D:\\DigitalTwinResearch\\policies\\response.rego",
+  "csv_output": "D:\\DigitalTwinResearch\\artifacts\\metrics\\stage4_batadal_authorization_test_all.csv",
+  "summary_output": "D:\\DigitalTwinResearch\\artifacts\\metrics\\stage4_batadal_authorization_summary_test_all.json"
+}

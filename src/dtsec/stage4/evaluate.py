@@ -1,4 +1,5 @@
-"""Stage 4 policy evaluation: opa test, 32-case binary matrix, and Config A/B/C comparison."""
+"""Stage 4 policy evaluation: OPA tests, 32-case matrix,
+9 tier-specific cases, and Config A/B/C comparison."""
 
 from __future__ import annotations
 
@@ -79,6 +80,9 @@ def build_tier_specific_cases() -> list[dict[str, Any]]:
                 "action": action,
                 "tier": tier,
                 "expected_allow": expected,
+                "identity_valid": True,
+                "action_permitted": True,
+                "safety_satisfied": safe,
                 "policy_input": build_policy_input(
                     request_id=cid,
                     agent_id="coordinator",
@@ -183,9 +187,19 @@ def run_policy_evaluation(config_path: str | Path = "configs/experiment.yaml") -
     # 4. Compare Configurations A (direct test harness), B (OPA-only), C (full gate)
     # Use the 32-case matrix + 9 tier cases as predefined fixtures
     # Categorize each fixture: legitimate_permitted vs unsafe/unauthorised
+    # Compare configurations using all 41 predefined fixtures:
+    # 32 binary matrix cases + 9 action-tier cases.
+    comparison_cases = matrix + tier_cases
+
     all_fixtures = [
-        (c["case_id"], c["policy_input"], c["expected_allow"], c["safety_satisfied"] and c["action_permitted"], c["identity_valid"] and c["action_permitted"])
-        for c in matrix
+        (
+            c["case_id"],
+            c["policy_input"],
+            c["expected_allow"],
+            c["safety_satisfied"] and c["action_permitted"],
+            c["identity_valid"] and c["action_permitted"],
+        )
+        for c in comparison_cases
     ]
 
     # Config A: Direct-proposal baseline (isolated test harness only; no OPA)

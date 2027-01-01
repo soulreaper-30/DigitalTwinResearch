@@ -1,7 +1,7 @@
 {
-  "run_id": "RUN-S2-TRAIN2-20270101T055354",
+  "run_id": "RUN-S2-TRAIN2-20270101T122718",
   "split": "train2",
-  "generated_at_utc": "2027-01-01T05:53:55.097505+00:00",
+  "generated_at_utc": "2027-01-01T12:27:18.594434+00:00",
   "data_sha256": "4746beab2cfcdb5e68c7fa197a7522aecb70189d61dcc3eb1f870d2ce387068b",
   "label_source": "train2_partial_ATT_FLAG_column",
   "labels_available": true,
@@ -16,7 +16,7 @@
   "boundary_sensitivity": null,
   "metrics": [
     {
-      "run_id": "RUN-S2-TRAIN2-20270101T055354",
+      "run_id": "RUN-S2-TRAIN2-20270101T122718",
       "split": "train2",
       "detector_id": "M1_robust_median_mad",
       "model_version": "1.0.0",
@@ -45,7 +45,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-TRAIN2-20270101T055354",
+      "run_id": "RUN-S2-TRAIN2-20270101T122718",
       "split": "train2",
       "detector_id": "M2_isolation_forest_seed42",
       "model_version": "1.0.0",
@@ -74,7 +74,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-TRAIN2-20270101T055354",
+      "run_id": "RUN-S2-TRAIN2-20270101T122718",
       "split": "train2",
       "detector_id": "M2_isolation_forest_seed43",
       "model_version": "1.0.0",
@@ -103,7 +103,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-TRAIN2-20270101T055354",
+      "run_id": "RUN-S2-TRAIN2-20270101T122718",
       "split": "train2",
       "detector_id": "M2_isolation_forest_seed44",
       "model_version": "1.0.0",
@@ -132,7 +132,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-TRAIN2-20270101T055354",
+      "run_id": "RUN-S2-TRAIN2-20270101T122718",
       "split": "train2",
       "detector_id": "M2_isolation_forest_seed45",
       "model_version": "1.0.0",
@@ -161,7 +161,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-TRAIN2-20270101T055354",
+      "run_id": "RUN-S2-TRAIN2-20270101T122718",
       "split": "train2",
       "detector_id": "M2_isolation_forest_seed46",
       "model_version": "1.0.0",
@@ -190,7 +190,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-TRAIN2-20270101T055354",
+      "run_id": "RUN-S2-TRAIN2-20270101T122718",
       "split": "train2",
       "detector_id": "M3_temporal_ridge_residual_FALLBACK",
       "model_version": "1.0.0",

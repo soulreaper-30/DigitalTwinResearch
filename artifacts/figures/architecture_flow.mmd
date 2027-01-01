@@ -1,18 +1,31 @@
 flowchart TD
-    D["BATADAL SCADA CSVs + CTOWN.INP + Official Attack Schedule<br/>(Raw files immutable; schedule excluded from training/agents)"]
-    S1["STAGE 1: Asset & Topology Discovery (WNTR / NetworkX)<br/>411 assets, 444 physical edges, 43/43 exact tag mapping<br/>Separate cyber trust-boundary attack-path JSON"]
-    S2["STAGE 2: Telemetry Preprocessing & Anomaly Detection<br/>M1 Median/MAD | M2 Isolation Forest (5 seeds) | M3 Temporal Ridge Fallback<br/>(Physics-informed residual disabled pending calibration)"]
-    S3["STAGE 3: Bounded Read-Only Investigation Sandbox<br/>ProcessInvestigationAgent + AssetContextAgent + ThreatContextAgent<br/>Deterministic scripted Python (NOT LLM); untrusted notes = data only"]
-    S4["STAGE 4: External OPA/Rego Policy Gate (Default Deny)<br/>Identity + Action Allowlist/Tier + Freshness/Integrity + Approvals + Safety"]
-    ACT["VIRTUAL-ONLY ACTUATOR<br/>(No PLC/SCADA/Modbus; rejects all unapproved calls)"]
-    S5["STAGE 5: Snapshot Integrity & Recovery<br/>SHA-256 manifest vs last-known-good snapshot<br/>Dual-state consistency check or fail-closed manual recovery"]
-    OUT["Reproducible Artifacts<br/>CSV metrics, JSONL audit logs, PNG plots, experiment_report.md"]
+    D["BATADAL data + C-Town CTOWN.INP"]
+    S1["STAGE 1: Digital-Twin Asset Discovery<br/>411 inventory assets; 444 physical edges; 43 verified mappings"]
+    S2["STAGE 2: Anomaly Detection<br/>M1 Median/MAD; M2 Isolation Forest; M3 Temporal Ridge fallback<br/>Physics-informed residual disabled"]
+    S3["STAGE 3: Read-Only Investigation<br/>Process agent; Asset agent; Threat agent<br/>Deterministic scripted Python agents"]
+    S4["STAGE 4: External OPA/Rego Gate<br/>Identity; action; evidence integrity; freshness; approvals; safety"]
+
+    HIST["HISTORICAL BATADAL PATH<br/>913 proposals evaluated<br/>913 denied; 0 authorized<br/>No action execution"]
+    AUDIT["Historical Authorization Audit<br/>Decision; reason codes; request ID; latency"]
+
+    SYN["SEPARATE SYNTHETIC PATH<br/>S0-S6 scenarios<br/>41 policy comparison fixtures"]
+    ACT["VIRTUAL-ONLY ACTUATOR<br/>In-memory state transition<br/>No physical PLC or SCADA I/O"]
+    S5["STAGE 5: Synthetic Snapshot Recovery<br/>Integrity verification; consistency checks<br/>Restore or fail-closed manual recovery"]
+    OUT["Research Outputs<br/>CSV metrics; JSONL evidence logs<br/>PNG figures; experiment_report.md"]
 
     D --> S1
-    S1 -->|"asset graph + verified tag map"| S2
-    S2 -->|"alert + score + threshold + evidence_id"| S3
-    S3 -->|"typed non-executable ResponseProposal"| S4
-    S4 -->|"explicit ALLOW + reason + policy_version"| ACT
-    S4 -.->|"DENY (logged; blocks execution)"| OUT
-    ACT -->|"simulated state transition + audit record"| S5
+    S1 --> S2
+    S2 --> S3
+    S3 -->|"Typed non-executable proposals"| S4
+
+    S4 -->|"Historical BATADAL decisions"| HIST
+    HIST --> AUDIT
+    AUDIT --> OUT
+
+    SYN --> S4
+    S4 -->|"ALLOW for valid synthetic fixture"| ACT
+    S4 -.->|"DENY; execution blocked"| AUDIT
+
+    ACT -->|"Simulated state transition"| S5
+    SYN -->|"Independent S5/S6 recovery fixtures"| S5
     S5 --> OUT

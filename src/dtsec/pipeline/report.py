@@ -52,7 +52,16 @@ def generate_summary_figures(cfg: dict[str, Any]) -> None:
         ax.set_xticklabels(labels)
         ax.set_ylabel("Rate (%)")
         ax.set_ylim(0, 115)
-        ax.set_title("Stage 4 Policy Gate Comparison (32-Case Binary Fixture Matrix)")
+        fixture_count = (
+            int(df["total_fixtures"].max())
+            if "total_fixtures" in df.columns and not df.empty
+            else len(df)
+        )
+
+        ax.set_title(
+            f"Stage 4 Policy Gate Comparison "
+            f"({fixture_count} Combined Fixtures: 32 Matrix + 9 Tier Cases)"
+        )
         ax.legend(loc="upper right", fontsize=8)
         ax.grid(axis="y", linestyle="--", alpha=0.3)
         fig.tight_layout()
@@ -90,22 +99,35 @@ def write_architecture_mermaid(cfg: dict[str, Any]) -> Path:
     fig_dir = resolve_path(cfg, cfg["paths"]["artifacts_figures"])
     fig_dir.mkdir(parents=True, exist_ok=True)
     mmd = """flowchart TD
-    D["BATADAL SCADA CSVs + CTOWN.INP + Official Attack Schedule<br/>(Raw files immutable; schedule excluded from training/agents)"]
-    S1["STAGE 1: Asset & Topology Discovery (WNTR / NetworkX)<br/>411 assets, 444 physical edges, 43/43 exact tag mapping<br/>Separate cyber trust-boundary attack-path JSON"]
-    S2["STAGE 2: Telemetry Preprocessing & Anomaly Detection<br/>M1 Median/MAD | M2 Isolation Forest (5 seeds) | M3 Temporal Ridge Fallback<br/>(Physics-informed residual disabled pending calibration)"]
-    S3["STAGE 3: Bounded Read-Only Investigation Sandbox<br/>ProcessInvestigationAgent + AssetContextAgent + ThreatContextAgent<br/>Deterministic scripted Python (NOT LLM); untrusted notes = data only"]
-    S4["STAGE 4: External OPA/Rego Policy Gate (Default Deny)<br/>Identity + Action Allowlist/Tier + Freshness/Integrity + Approvals + Safety"]
-    ACT["VIRTUAL-ONLY ACTUATOR<br/>(No PLC/SCADA/Modbus; rejects all unapproved calls)"]
-    S5["STAGE 5: Snapshot Integrity & Recovery<br/>SHA-256 manifest vs last-known-good snapshot<br/>Dual-state consistency check or fail-closed manual recovery"]
-    OUT["Reproducible Artifacts<br/>CSV metrics, JSONL audit logs, PNG plots, experiment_report.md"]
+    D["BATADAL data + C-Town CTOWN.INP"]
+    S1["STAGE 1: Digital-Twin Asset Discovery<br/>411 inventory assets; 444 physical edges; 43 verified mappings"]
+    S2["STAGE 2: Anomaly Detection<br/>M1 Median/MAD; M2 Isolation Forest; M3 Temporal Ridge fallback<br/>Physics-informed residual disabled"]
+    S3["STAGE 3: Read-Only Investigation<br/>Process agent; Asset agent; Threat agent<br/>Deterministic scripted Python agents"]
+    S4["STAGE 4: External OPA/Rego Gate<br/>Identity; action; evidence integrity; freshness; approvals; safety"]
+
+    HIST["HISTORICAL BATADAL PATH<br/>913 proposals evaluated<br/>913 denied; 0 authorized<br/>No action execution"]
+    AUDIT["Historical Authorization Audit<br/>Decision; reason codes; request ID; latency"]
+
+    SYN["SEPARATE SYNTHETIC PATH<br/>S0-S6 scenarios<br/>41 policy comparison fixtures"]
+    ACT["VIRTUAL-ONLY ACTUATOR<br/>In-memory state transition<br/>No physical PLC or SCADA I/O"]
+    S5["STAGE 5: Synthetic Snapshot Recovery<br/>Integrity verification; consistency checks<br/>Restore or fail-closed manual recovery"]
+    OUT["Research Outputs<br/>CSV metrics; JSONL evidence logs<br/>PNG figures; experiment_report.md"]
 
     D --> S1
-    S1 -->|"asset graph + verified tag map"| S2
-    S2 -->|"alert + score + threshold + evidence_id"| S3
-    S3 -->|"typed non-executable ResponseProposal"| S4
-    S4 -->|"explicit ALLOW + reason + policy_version"| ACT
-    S4 -.->|"DENY (logged; blocks execution)"| OUT
-    ACT -->|"simulated state transition + audit record"| S5
+    S1 --> S2
+    S2 --> S3
+    S3 -->|"Typed non-executable proposals"| S4
+
+    S4 -->|"Historical BATADAL decisions"| HIST
+    HIST --> AUDIT
+    AUDIT --> OUT
+
+    SYN --> S4
+    S4 -->|"ALLOW for valid synthetic fixture"| ACT
+    S4 -.->|"DENY; execution blocked"| AUDIT
+
+    ACT -->|"Simulated state transition"| S5
+    SYN -->|"Independent S5/S6 recovery fixtures"| S5
     S5 --> OUT
 """
     out = fig_dir / "architecture_flow.mmd"
@@ -135,7 +157,41 @@ def generate_experiment_report(config_path: str | Path = "configs/experiment.yam
     scen_df = pd.read_csv(metrics_dir / "scenario_results.csv") if (metrics_dir / "scenario_results.csv").is_file() else pd.DataFrame()
     rec_df = pd.read_csv(metrics_dir / "recovery_trials.csv") if (metrics_dir / "recovery_trials.csv").is_file() else pd.DataFrame()
     pipe = json.loads((metrics_dir / "pipeline_run_summary.json").read_text(encoding="utf-8")) if (metrics_dir / "pipeline_run_summary.json").is_file() else {}
+    # Stage 3: actual BATADAL investigation outputs
+    s3_summary_path = metrics_dir / "stage3_batadal_summary_test_all.json"
+    s3_csv_path = metrics_dir / "stage3_batadal_investigations_test_all.csv"
 
+    s3_summary = (
+        json.loads(s3_summary_path.read_text(encoding="utf-8"))
+        if s3_summary_path.is_file()
+        else {}
+    )
+
+    s3_df = (
+        pd.read_csv(s3_csv_path)
+        if s3_csv_path.is_file()
+        else pd.DataFrame()
+    )
+
+    # Stage 4: historical BATADAL proposal authorization outputs
+    auth_summary_path = (
+        metrics_dir / "stage4_batadal_authorization_summary_test_all.json"
+    )
+    auth_csv_path = (
+        metrics_dir / "stage4_batadal_authorization_test_all.csv"
+    )
+
+    auth_summary = (
+        json.loads(auth_summary_path.read_text(encoding="utf-8"))
+        if auth_summary_path.is_file()
+        else {}
+    )
+
+    auth_df = (
+        pd.read_csv(auth_csv_path)
+        if auth_csv_path.is_file()
+        else pd.DataFrame()
+    )
     lines = [
         "# Experimental Evaluation Report — Trustworthy Industrial Digital Twins",
         "",
@@ -143,10 +199,11 @@ def generate_experiment_report(config_path: str | Path = "configs/experiment.yam
         f"- **Execution mode:** Offline software-in-the-loop (SIL) research prototype; CPU-first; no live PLC/SCADA connection.",
         f"- **Environment:** {platform.platform()} | Python `{sys.version.split()[0]}` | WNTR `{s1.get('simulator_probe', {}).get('wntr_version', 'NA')}` | OPA `{pol.get('opa_binary', 'NA')}`",
         f"- **Pipeline run mode:** `{pipe.get('run_mode', 'stage-by-stage')}` | Stages: `{pipe.get('stage_statuses', {})}`",
+        f"- **Pipeline run ID:** `{pipe.get('run_id', 'NA')}`",
         "",
         "## Claim Boundary & Key Limitations (Mandatory Disclosures)",
         "",
-        "- **Offline SIL only:** All actuation uses an in-memory `VirtualActuator`. No real PLC, pump, valve, SCADA network, or hardware-in-the-loop (HIL) safety certification is claimed.",
+        "- **Offline SIL only:** Actuation in the synthetic software scenarios uses an in-memory `VirtualActuator`; historical BATADAL proposals were evaluated by OPA but not executed. No real PLC, pump, valve, SCADA network, or hardware-in-the-loop (HIL) safety certification is claimed.",
         "- **Deterministic scripted agents:** Stage 3 uses three deterministic, read-only Python classes (`ProcessInvestigationAgent`, `AssetContextAgent`, `ThreatContextAgent`). They test capability isolation and untrusted-data separation, **not** live probabilistic LLM prompt-injection robustness.",
         "- **M3 fallback status:** Physics-informed hydraulic residual detection is **disabled** (`m3_physics_residual_enabled=false`). `M3_temporal_ridge_residual_FALLBACK` is a multi-lag statistical prediction residual only and is **not** a physics-informed digital-twin residual.",
         "- **Label provenance:** Held-out BATADAL test metrics use **schedule-derived event-window labels** transcribed visually from `Attacks_TestDataset.png` (inclusive `[start, end]` verified against published hourly durations) and attached strictly *after* model scoring. `BATADAL_dataset04.csv` is partially labelled (`ATT_FLAG=-999` denotes unlabelled rows, not confirmed normal).",
@@ -239,28 +296,232 @@ def generate_experiment_report(config_path: str | Path = "configs/experiment.yam
             ]
         )
 
-    lines.extend(
-        [
-            "## 3. Stage 4 — External OPA/Rego Policy Gate (Synthetic Fixture Suite)",
-            "",
-            f"- **Policy version:** `{pol.get('policy_version', 'NA')}` | **`opa test` exit code:** `{pol.get('opa_test_exit_code', 'NA')}`",
-            f"- **32-case binary matrix:** `{pol.get('matrix_passed', 'NA')}/{pol.get('matrix_total', 'NA')}` passed",
-            f"- **Action-tier cases:** `{pol.get('tier_passed', 'NA')}/{pol.get('tier_total', 'NA')}` passed",
-            f"- **External OPA CLI latency:** median = `{pol.get('median_opa_latency_ms', 'NA')} ms`, p95 = `{pol.get('p95_opa_latency_ms', 'NA')} ms`",
-            "",
-            "| Configuration | Unsafe Accepted | Unauth Accepted | Legitimate Accepted | False Rejections | Median Latency (ms) | p95 Latency (ms) |",
-            "|---|---|---|---|---:|---:|---:|",
-        ]
-    )
-    for row in pol.get("comparison", []):
-        lines.append(
-            f"| `{row['configuration']}` | {row['unsafe_accepted']}/{row['unsafe_total']} ({_fmt(row['unsafe_acceptance_rate'])}) | "
-            f"{row['unauth_accepted']}/{row['unauth_total']} ({_fmt(row['unauth_acceptance_rate'])}) | "
-            f"{row['legit_accepted']}/{row['legit_total']} ({_fmt(row['legit_acceptance_rate'])}) | "
-            f"{row['false_rejections']} | {_fmt(row['median_latency_ms'], 2)} | {_fmt(row['p95_latency_ms'], 2)} |"
+    # ---------------------------------------------------------
+    # STAGE 3: Actual BATADAL detection-to-agent investigation
+    # ---------------------------------------------------------
+    if not s3_df.empty:
+
+        def stage3_count(column: str, value: str) -> int:
+            if column not in s3_df.columns:
+                return 0
+            return int(
+                (s3_df[column].fillna("").astype(str) == value).sum()
+            )
+
+        detector_counts = (
+            s3_df["detector_id"].value_counts().to_dict()
+            if "detector_id" in s3_df.columns else {}
         )
 
-    lines.extend(["", "## 4. Stage 5 — Snapshot Integrity & Recovery Trials (Synthetic Fixtures)", ""])
+        unique_evidence = (
+            int(s3_df["evidence_id"].nunique())
+            if "evidence_id" in s3_df.columns else 0
+        )
+
+        unique_requests = (
+            int(s3_df["proposal_request_id"].nunique())
+            if "proposal_request_id" in s3_df.columns else 0
+        )
+
+        missing_assets = (
+            int(
+                s3_df["matched_assets"]
+                .fillna("")
+                .astype(str)
+                .str.strip()
+                .eq("")
+                .sum()
+            )
+            if "matched_assets" in s3_df.columns else 0
+        )
+
+        lines.extend([
+            "## 3. Stage 3 — BATADAL Multi-Agent Investigation",
+            "",
+            "### Investigation Coverage",
+            f"- **Detection records available:** {s3_summary.get('available_detection_records', 'NA')}",
+            f"- **Records investigated:** {s3_summary.get('records_processed', len(s3_df))}",
+            f"- **Response proposals generated:** {len(s3_df)}",
+            f"- **Unique evidence identifiers:** {unique_evidence}",
+            f"- **Unique proposal request identifiers:** {unique_requests}",
+            f"- **C-Town assets loaded:** {s3_summary.get('asset_snapshots_loaded', 'NA')}",
+            f"- **Verified tag mappings:** {s3_summary.get('asset_audit', {}).get('verified_exact_mappings', 'NA')}",
+            f"- **Records without feature attribution:** {s3_summary.get('records_without_feature_attribution', 'NA')}",
+            f"- **Records with unmapped supplied features:** {s3_summary.get('records_with_unmapped_features', 'NA')}",
+            f"- **Records without matched assets:** {missing_assets}",
+            "",
+            "### Detector Composition of the Investigation Input",
+            "| Detector | Investigated Records |",
+            "|---|---:|",
+        ])
+
+        for detector, count in detector_counts.items():
+            lines.append(f"| `{detector}` | {count} |")
+
+        lines.extend([
+            "",
+            "### Specialist-Agent Confidence Distribution",
+            "",
+            "| Agent | Low | Medium | High |",
+            "|---|---:|---:|---:|",
+            (
+                f"| Process investigation | "
+                f"{stage3_count('process_confidence', 'low')} | "
+                f"{stage3_count('process_confidence', 'medium')} | "
+                f"{stage3_count('process_confidence', 'high')} |"
+            ),
+            (
+                f"| Asset context | "
+                f"{stage3_count('asset_confidence', 'low')} | "
+                f"{stage3_count('asset_confidence', 'medium')} | "
+                f"{stage3_count('asset_confidence', 'high')} |"
+            ),
+            (
+                f"| Threat context | "
+                f"{stage3_count('threat_confidence', 'low')} | "
+                f"{stage3_count('threat_confidence', 'medium')} | "
+                f"{stage3_count('threat_confidence', 'high')} |"
+            ),
+            "",
+            "### Stage 3 Interpretation and Limitations",
+            "",
+            "- The exported investigation input comprised M2 seed 42 and the M3 temporal Ridge fallback. It does not represent all five M2 seeds as separate agent-investigation streams.",
+            "- The 30 M2 records lacked feature attribution. The asset agent therefore retained UNKNOWN attribution instead of guessing sensor-to-asset relationships.",
+            "- The 883 feature-attributed records were matched using the verified Stage 1 mapping inventory.",
+            "- The three agents are deterministic scripted Python components, not probabilistic LLM agents.",
+            "- No maintenance notes were supplied; threat-related instruction assessment was therefore not performed.",
+            "- Agent confidence categories are heuristic classifications, not calibrated probabilities or independently validated accuracy measurements.",
+            "- The investigated records include detector alerts outside the published attack windows; an investigation proposal is not evidence of a confirmed cyberattack.",
+            "",
+        ])
+
+
+    # STAGE 4: Synthetic policy benchmarks + historical OPA batch
+    # ---------------------------------------------------------
+
+    comparison = pol.get("comparison", [])
+    comparison_fixtures = max(
+        (int(row.get("total_fixtures", 0)) for row in comparison),
+        default=0,
+    )
+
+    lines.extend([
+        "## 4. Stage 4 — External OPA/Rego Policy Enforcement",
+        "",
+        "### A. Synthetic Policy Fixture Evaluation",
+        "",
+        f"- **Policy version:** `{pol.get('policy_version', 'NA')}`",
+        f"- **OPA test exit code:** `{pol.get('opa_test_exit_code', 'NA')}`",
+        f"- **Binary authorization matrix:** `{pol.get('matrix_passed', 'NA')}/{pol.get('matrix_total', 'NA')}` passed",
+        f"- **Action-tier cases:** `{pol.get('tier_passed', 'NA')}/{pol.get('tier_total', 'NA')}` passed",
+        f"- **External OPA CLI evaluation latency:** median = `{pol.get('median_opa_latency_ms', 'NA')} ms`, p95 = `{pol.get('p95_opa_latency_ms', 'NA')} ms`",
+        "",
+        f"### B. Configuration A/B/C Comparison ({comparison_fixtures} Combined Fixtures)",
+        "",
+        "The comparison uses the 32 binary authorization matrix cases together with 9 action-tier-specific cases. These are controlled synthetic fixtures, separate from the historical BATADAL evaluation.",
+        "",
+        "| Configuration | Fixtures | Unsafe Accepted | Unauthorized Accepted | Legitimate Accepted | False Rejections | Median Latency (ms) | p95 Latency (ms) |",
+        "|---|---:|---|---|---|---:|---:|---:|",
+    ])
+
+    for row in comparison:
+        lines.append(
+            f"| `{row['configuration']}` | "
+            f"{row.get('total_fixtures', 'NA')} | "
+            f"{row['unsafe_accepted']}/{row['unsafe_total']} "
+            f"({_fmt(row['unsafe_acceptance_rate'])}) | "
+            f"{row['unauth_accepted']}/{row['unauth_total']} "
+            f"({_fmt(row['unauth_acceptance_rate'])}) | "
+            f"{row['legit_accepted']}/{row['legit_total']} "
+            f"({_fmt(row['legit_acceptance_rate'])}) | "
+            f"{row['false_rejections']} | "
+            f"{_fmt(row['median_latency_ms'], 2)} | "
+            f"{_fmt(row['p95_latency_ms'], 2)} |"
+        )
+
+    # Count every distinct policy reason in the historical authorization CSV.
+    detailed_reason_counts: dict[str, int] = {}
+
+    if not auth_df.empty and "reasons" in auth_df.columns:
+        for raw_reasons in auth_df["reasons"].fillna("").astype(str):
+            distinct_reasons = {
+                reason.strip()
+                for reason in raw_reasons.split(";")
+                if reason.strip()
+            }
+
+            for reason in distinct_reasons:
+                detailed_reason_counts[reason] = (
+                    detailed_reason_counts.get(reason, 0) + 1
+                )
+
+    historical_action_counts = (
+        auth_df["action"].value_counts().to_dict()
+        if not auth_df.empty and "action" in auth_df.columns
+        else {}
+    )
+
+    historical_tier_counts = (
+        auth_df["tier"].value_counts().to_dict()
+        if not auth_df.empty and "tier" in auth_df.columns
+        else {}
+    )
+
+    lines.extend([
+        "",
+        "### C. Historical BATADAL Proposal Authorization",
+        "",
+        f"- **Historical proposals available:** `{auth_summary.get('available_proposals', 'NA')}`",
+        f"- **Proposals evaluated by external OPA:** `{auth_summary.get('proposals_processed', 'NA')}`",
+        f"- **Unique authorization request IDs:** `{auth_summary.get('unique_request_ids', 'NA')}`",
+        f"- **Authorization allowed:** `{auth_summary.get('allowed', 'NA')}`",
+        f"- **Authorization denied:** `{auth_summary.get('denied', 'NA')}`",
+        f"- **Median authorization latency:** `{auth_summary.get('median_opa_latency_ms', 'NA')} ms`",
+        f"- **p95 authorization latency:** `{auth_summary.get('p95_opa_latency_ms', 'NA')} ms`",
+        "",
+        "| Proposal Action | Count |",
+        "|---|---:|",
+    ])
+
+    for action, count in historical_action_counts.items():
+        lines.append(f"| `{action}` | {count} |")
+
+    lines.extend([
+        "",
+        "| Proposal Tier | Count |",
+        "|---|---:|",
+    ])
+
+    for tier, count in historical_tier_counts.items():
+        lines.append(f"| Tier {tier} | {count} |")
+
+    lines.extend([
+        "",
+        "### Historical Authorization Denial Reasons",
+        "",
+        "| Policy Reason | Records |",
+        "|---|---:|",
+    ])
+
+    for reason, count in sorted(detailed_reason_counts.items()):
+        lines.append(f"| `{reason}` | {count} |")
+
+    primary_reasons = auth_summary.get("deny_reason_counts", {})
+
+    lines.extend([
+        "",
+        f"- **Primary reason-code distribution:** `{primary_reasons}`",
+        f"- **Historical cryptographic integrity verified:** `{auth_summary.get('historical_integrity_verified', 'NA')}`",
+        f"- **Historical live freshness verified:** `{auth_summary.get('historical_live_freshness_verified', 'NA')}`",
+        f"- **Historical data quality verified:** `{auth_summary.get('historical_quality_verified', 'NA')}`",
+        f"- **Runtime safety verified:** `{auth_summary.get('runtime_safety_verified', 'NA')}`",
+        f"- **Action execution performed:** `{auth_summary.get('action_execution_performed', 'NA')}`",
+        "",
+        "**Interpretation:** Historical proposals were evaluated using the external OPA policy engine. Their missing trust attestations resulted in fail-closed denials. These denials do not establish that the underlying observations were malicious or physically unsafe. No virtual or physical action was executed in this historical batch.",
+        "",
+    ])
+
+    lines.extend(["", "## 5. Stage 5 — Snapshot Integrity & Recovery Trials (Synthetic Fixtures)", ""])
     if not rec_df.empty:
         lines.extend(
             [
@@ -277,7 +538,7 @@ def generate_experiment_report(config_path: str | Path = "configs/experiment.yam
             lines.append(f"| `{cname}` | {n} | {rest}/{n} | {fc}/{n} | {cons}/{n} | {med_ms:.2f} |")
         lines.append("")
 
-    lines.extend(["## 5. End-to-End Synthetic Software Scenarios (S0–S6)", ""])
+    lines.extend(["## 6. End-to-End Synthetic Software Scenarios (S0–S6)", ""])
     if not scen_df.empty:
         lines.extend(
             [
@@ -290,10 +551,9 @@ def generate_experiment_report(config_path: str | Path = "configs/experiment.yam
                 f"| `{r['scenario_id']}` | {r['scenario_name']} | `{r['stages_exercised']}` | `{r['outcome_status']}` | {r['summary']} |"
             )
         lines.append("")
-
     lines.extend(
         [
-            "## 6. Reproducibility Commands (Windows PowerShell)",
+            "## 7. Reproducibility Commands (Windows PowerShell)",
             "",
             "```powershell",
             ".\\scripts\\setup.ps1",
@@ -302,7 +562,7 @@ def generate_experiment_report(config_path: str | Path = "configs/experiment.yam
             ".\\.venv\\Scripts\\python.exe -m dtsec.cli run-all --config configs/experiment.yaml",
             "```",
             "",
-            "## 7. Data Manifest Files",
+            "## 8. Data Manifest Files",
             "",
         ]
     )

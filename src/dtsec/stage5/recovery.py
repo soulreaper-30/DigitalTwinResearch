@@ -225,8 +225,22 @@ def verify_and_recover(
     restored_twin = SimulatedTwinState(
         **json.loads((snap_folder / "twin_state.json").read_text(encoding="utf-8"))
     )
+    # Check whether the current live operational state already matches
+    # the verified snapshot. Timestamps are excluded because they can differ
+    # even when the actual operational values are identical.
+    live_matches_snapshot = (
+        current_plant.version == restored_plant.version
+        and current_plant.pump_status == restored_plant.pump_status
+        and current_plant.tank_levels_m == restored_plant.tank_levels_m
+        and current_plant.valve_status == restored_plant.valve_status
+        and current_twin.version == restored_twin.version
+        and current_twin.twin_config_hash == restored_twin.twin_config_hash
+        and current_twin.estimated_pump_status == restored_twin.estimated_pump_status
+        and current_twin.estimated_tank_levels_m == restored_twin.estimated_tank_levels_m
+        and current_twin.estimated_valve_status == restored_twin.estimated_valve_status
+    )
 
-    if pre_ok and current_twin.twin_config_hash == restored_twin.twin_config_hash:
+    if pre_ok and live_matches_snapshot:
         return RecoveryOutcome(
             trial_id=trial_id,
             case_name=case_name,
@@ -241,32 +255,138 @@ def verify_and_recover(
             recovery_duration_ms=round((time.perf_counter() - t0) * 1000.0, 3),
             pre_state_summary=pre_summary,
             post_state_summary=pre_summary,
-            note="Snapshot verified and live simulated plant/twin state already consistent.",
+            note="Verified snapshot matches the current live simulated plant and twin state.",
         )
-
-    post_ok, post_p, post_t, post_failed = check_dual_state_consistency(
+     # Verify that the snapshot itself is internally consistent.
+    snapshot_ok, snapshot_p, snapshot_t, snapshot_failed = check_dual_state_consistency(
         restored_plant, restored_twin, level_tol_m=level_tol_m
     )
-    post_summary = {
-        "plant_version": restored_plant.version,
-        "twin_version": restored_twin.version,
-        "twin_config_hash": restored_twin.twin_config_hash,
-        "consistent": post_ok,
-        "failed_checks": post_failed,
-    }
-    status = "RESTORED" if post_ok else "FAIL_CLOSED_MANUAL_REQUIRED"
-    note = (
-        "Valid snapshot restored and post-recovery dual-state consistency passed."
-        if post_ok
-        else "Snapshot matched manifest but plant/twin states inside snapshot are inconsistent; failed closed."
+
+    if not snapshot_ok:
+        post_summary = {
+            "plant_version": restored_plant.version,
+            "twin_version": restored_twin.version,
+            "twin_config_hash": restored_twin.twin_config_hash,
+            "consistent": False,
+            "failed_checks": snapshot_failed,
+            "restore_applied": False,
+        }
+        return RecoveryOutcome(
+            trial_id=trial_id,
+            case_name=case_name,
+            snapshot_id=snapshot_id,
+            integrity_valid=True,
+            digest_result="MATCH",
+            rollback_operation="ABORTED_INCONSISTENT_SNAPSHOT",
+            recovery_status="FAIL_CLOSED_MANUAL_REQUIRED",
+            state_consistent=False,
+            consistency_checks_passed=snapshot_p,
+            consistency_checks_total=snapshot_t,
+            recovery_duration_ms=round((time.perf_counter() - t0) * 1000.0, 3),
+            pre_state_summary=pre_summary,
+            post_state_summary=post_summary,
+            note="Snapshot matched the manifest but its plant/twin states are inconsistent; failed closed.",
+        )
+
+    # Preserve the original live state in case application verification fails.
+    original_plant = asdict(current_plant)
+    original_twin = asdict(current_twin)
+
+    # Apply the verified snapshot to the live simulated plant.
+    current_plant.version = restored_plant.version
+    current_plant.timestamp = restored_plant.timestamp
+    current_plant.pump_status = dict(restored_plant.pump_status)
+    current_plant.tank_levels_m = dict(restored_plant.tank_levels_m)
+    current_plant.valve_status = dict(restored_plant.valve_status)
+
+    # Apply the verified snapshot to the live digital twin.
+    current_twin.version = restored_twin.version
+    current_twin.timestamp = restored_twin.timestamp
+    current_twin.twin_config_hash = restored_twin.twin_config_hash
+    current_twin.estimated_pump_status = dict(restored_twin.estimated_pump_status)
+    current_twin.estimated_tank_levels_m = dict(restored_twin.estimated_tank_levels_m)
+    current_twin.estimated_valve_status = dict(restored_twin.estimated_valve_status)
+
+    # Verify consistency and exact equality with the verified snapshot.
+    applied_ok, applied_p, applied_t, applied_failed = check_dual_state_consistency(
+        current_plant, current_twin, level_tol_m=level_tol_m
     )
+
+    exact_match = (
+        asdict(current_plant) == asdict(restored_plant)
+        and asdict(current_twin) == asdict(restored_twin)
+    )
+
+    restore_verified = applied_ok and exact_match
+
+    if restore_verified:
+        post_ok = True
+        post_p = applied_p
+        post_t = applied_t
+        post_failed = []
+        status = "RESTORED"
+        rollback_operation = "RESTORE_FROM_SNAPSHOT"
+        note = (
+            "Verified snapshot was applied to the live simulated plant and twin; "
+            "post-application consistency and exact-state checks passed."
+        )
+
+        post_summary = {
+            "plant_version": current_plant.version,
+            "twin_version": current_twin.version,
+            "twin_config_hash": current_twin.twin_config_hash,
+            "consistent": True,
+            "failed_checks": [],
+            "restore_applied": True,
+            "exact_snapshot_match": True,
+        }
+
+    else:
+        # Restore the original live objects if application verification fails.
+        current_plant.version = original_plant["version"]
+        current_plant.timestamp = original_plant["timestamp"]
+        current_plant.pump_status = dict(original_plant["pump_status"])
+        current_plant.tank_levels_m = dict(original_plant["tank_levels_m"])
+        current_plant.valve_status = dict(original_plant["valve_status"])
+
+        current_twin.version = original_twin["version"]
+        current_twin.timestamp = original_twin["timestamp"]
+        current_twin.twin_config_hash = original_twin["twin_config_hash"]
+        current_twin.estimated_pump_status = dict(original_twin["estimated_pump_status"])
+        current_twin.estimated_tank_levels_m = dict(original_twin["estimated_tank_levels_m"])
+        current_twin.estimated_valve_status = dict(original_twin["estimated_valve_status"])
+
+        # Check the live state after aborting the attempted restoration.
+        post_ok, post_p, post_t, post_failed = check_dual_state_consistency(
+            current_plant, current_twin, level_tol_m=level_tol_m
+        )
+
+        status = "FAIL_CLOSED_MANUAL_REQUIRED"
+        rollback_operation = "ABORTED_APPLY_VERIFICATION"
+        note = (
+            "Snapshot application failed its consistency or exact-state verification; "
+            "the original live state was retained and manual recovery is required."
+        )
+
+        post_summary = {
+            "plant_version": current_plant.version,
+            "twin_version": current_twin.version,
+            "twin_config_hash": current_twin.twin_config_hash,
+            "consistent": post_ok,
+            "failed_checks": post_failed,
+            "restore_applied": False,
+            "restore_verification_failed_checks": (
+                applied_failed if not applied_ok else ["snapshot_exact_match"]
+            ),
+        }
+
     return RecoveryOutcome(
         trial_id=trial_id,
         case_name=case_name,
         snapshot_id=snapshot_id,
         integrity_valid=True,
         digest_result="MATCH",
-        rollback_operation="RESTORE_FROM_SNAPSHOT" if post_ok else "ABORTED_INCONSISTENT_SNAPSHOT",
+        rollback_operation=rollback_operation,
         recovery_status=status,
         state_consistent=post_ok,
         consistency_checks_passed=post_p,

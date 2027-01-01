@@ -1,7 +1,7 @@
 {
-  "run_id": "RUN-S2-CALIBRATION-20270101T055353",
+  "run_id": "RUN-S2-CALIBRATION-20270101T122717",
   "split": "calibration",
-  "generated_at_utc": "2027-01-01T05:53:54.316107+00:00",
+  "generated_at_utc": "2027-01-01T12:27:18.040357+00:00",
   "data_sha256": "8ca6cb851242254d2605b5a53ba3ba5009e2213a545d65396615f1ce0b426e1b",
   "label_source": "normal_only_calibration_split",
   "labels_available": true,
@@ -10,7 +10,7 @@
   "boundary_sensitivity": null,
   "metrics": [
     {
-      "run_id": "RUN-S2-CALIBRATION-20270101T055353",
+      "run_id": "RUN-S2-CALIBRATION-20270101T122717",
       "split": "calibration",
       "detector_id": "M1_robust_median_mad",
       "model_version": "1.0.0",
@@ -39,7 +39,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-CALIBRATION-20270101T055353",
+      "run_id": "RUN-S2-CALIBRATION-20270101T122717",
       "split": "calibration",
       "detector_id": "M2_isolation_forest_seed42",
       "model_version": "1.0.0",
@@ -68,7 +68,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-CALIBRATION-20270101T055353",
+      "run_id": "RUN-S2-CALIBRATION-20270101T122717",
       "split": "calibration",
       "detector_id": "M2_isolation_forest_seed43",
       "model_version": "1.0.0",
@@ -97,7 +97,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-CALIBRATION-20270101T055353",
+      "run_id": "RUN-S2-CALIBRATION-20270101T122717",
       "split": "calibration",
       "detector_id": "M2_isolation_forest_seed44",
       "model_version": "1.0.0",
@@ -126,7 +126,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-CALIBRATION-20270101T055353",
+      "run_id": "RUN-S2-CALIBRATION-20270101T122717",
       "split": "calibration",
       "detector_id": "M2_isolation_forest_seed45",
       "model_version": "1.0.0",
@@ -155,7 +155,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-CALIBRATION-20270101T055353",
+      "run_id": "RUN-S2-CALIBRATION-20270101T122717",
       "split": "calibration",
       "detector_id": "M2_isolation_forest_seed46",
       "model_version": "1.0.0",
@@ -184,7 +184,7 @@
       "median_detection_delay_hours": null
     },
     {
-      "run_id": "RUN-S2-CALIBRATION-20270101T055353",
+      "run_id": "RUN-S2-CALIBRATION-20270101T122717",
       "split": "calibration",
       "detector_id": "M3_temporal_ridge_residual_FALLBACK",
       "model_version": "1.0.0",

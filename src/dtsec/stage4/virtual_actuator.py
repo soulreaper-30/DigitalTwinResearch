@@ -39,6 +39,9 @@ class VirtualActuator:
 
     def __init__(self) -> None:
         self.audit_log: list[ActuationRecord] = []
+        # Track OPA-approved request IDs already consumed by this actuator.
+        # This protects against duplicate execution within this process.
+        self._consumed_request_ids: set[str] = set()
         self.simulated_state: dict[str, Any] = {
             "tickets_open": [],
             "tagged_alerts": [],
@@ -88,6 +91,74 @@ class VirtualActuator:
             )
             self.audit_log.append(rec)
             return rec
+
+        # Reject reuse of an OPA decision that was already consumed.
+        decision_id = decision.request_id
+
+        if not isinstance(decision_id, str) or not decision_id.strip():
+            rec = ActuationRecord(
+                request_id=request_id,
+                timestamp=utc_now_iso(),
+                action=action,
+                target=target,
+                tier=tier,
+                executed=False,
+                reason="REJECTED_INVALID_DECISION_REQUEST_ID",
+                policy_decision_allow=True,
+                policy_reason_code=decision.reason_code,
+                policy_version=decision.policy_version,
+            )
+            self.audit_log.append(rec)
+            return rec
+
+        if decision_id in self._consumed_request_ids:
+            rec = ActuationRecord(
+                request_id=request_id,
+                timestamp=utc_now_iso(),
+                action=action,
+                target=target,
+                tier=tier,
+                executed=False,
+                reason="REJECTED_REPLAYED_OR_DUPLICATE_REQUEST",
+                policy_decision_allow=True,
+                policy_reason_code=decision.reason_code,
+                policy_version=decision.policy_version,
+            )
+            self.audit_log.append(rec)
+            return rec
+
+        # Bind authorization to the exact request, action, target and tier.
+        binding_matches = (
+            request_id == decision.request_id
+            and action == decision.action
+            and target == decision.target
+            and type(tier) is int
+            and type(decision.tier) is int
+            and tier == decision.tier
+        )
+
+        if not binding_matches:
+            # Consume this decision so a mismatched approval cannot
+            # subsequently be reused with different parameters.
+            self._consumed_request_ids.add(decision_id)
+
+            rec = ActuationRecord(
+                request_id=request_id,
+                timestamp=utc_now_iso(),
+                action=action,
+                target=target,
+                tier=tier,
+                executed=False,
+                reason="REJECTED_DECISION_BINDING_MISMATCH",
+                policy_decision_allow=True,
+                policy_reason_code=decision.reason_code,
+                policy_version=decision.policy_version,
+            )
+            self.audit_log.append(rec)
+            return rec
+
+        # Consume the approval before performing the virtual operation.
+        self._consumed_request_ids.add(decision_id)
 
         if action not in VIRTUAL_ALLOWLIST:
             rec = ActuationRecord(

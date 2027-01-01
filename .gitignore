@@ -23,6 +23,9 @@ artifacts/logs/*.log
 artifacts/experiment_v2/logs/*
 artifacts/experiment_v2/snapshots/*
 artifacts/experiment_v2/synthetic_data/*
+artifacts/experiment_v2_1/logs/*
+artifacts/experiment_v2_1/snapshots/*
+artifacts/experiment_v2_1/synthetic_data/*
 *.pem
 *.key
 *.db

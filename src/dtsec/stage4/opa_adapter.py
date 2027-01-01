@@ -30,6 +30,8 @@ class OpaDecision:
     action: str | None = None
     target: str | None = None
     tier: int | None = None
+    bound_request_id: str | None = None
+    bound_request_digest: str | None = None
 
 
 def resolve_opa_binary(configured_path: str | Path | None = None, project_root: Path | None = None) -> Path:
@@ -64,6 +66,7 @@ class OpaPolicyAdapter:
         timeout_seconds: float = 5.0,
         policy_version: str = "1.0.0",
         query: str = "data.dtsec.authz.decision",
+        strict_binding: bool = False,
     ) -> None:
         if not opa_bin.is_file():
             raise FileNotFoundError(f"OPA binary does not exist: {opa_bin}")
@@ -74,6 +77,7 @@ class OpaPolicyAdapter:
         self.timeout_seconds = timeout_seconds
         self.policy_version = policy_version
         self.query = query
+        self.strict_binding = strict_binding
 
     def evaluate(self, policy_input: dict[str, Any]) -> OpaDecision:
         """Invoke `opa eval` externally and return a typed OpaDecision (fail-closed)."""
@@ -153,7 +157,46 @@ class OpaPolicyAdapter:
             allow = bool(value.get("allow") is True)
             reason_code = str(value.get("reason_code", "DENY_DEFAULT"))
             reasons = tuple(str(r) for r in value.get("reasons", []))
-            pol_ver = str(value.get("policy_version", self.policy_version))
+            pol_ver = str(value.get("policy_version", ""))
+            returned_req_id = value.get("bound_request_id")
+            returned_digest = value.get("bound_request_digest")
+
+            if self.strict_binding:
+                expected_digest = policy_input.get("request_digest")
+                if not isinstance(returned_req_id, str) or returned_req_id != req_id:
+                    return OpaDecision(
+                        request_id=req_id, allow=False,
+                        reason_code="OPA_BOUND_REQUEST_ID_MISMATCH",
+                        reasons=(f"expected={req_id}, got={returned_req_id}",),
+                        policy_version=pol_ver or self.policy_version,
+                        latency_ms=latency_ms, raw_output=value,
+                        action=bound_action, target=bound_target, tier=bound_tier,
+                        bound_request_id=str(returned_req_id) if returned_req_id is not None else None,
+                        bound_request_digest=str(returned_digest) if returned_digest is not None else None,
+                    )
+                if not isinstance(expected_digest, str) or not isinstance(returned_digest, str) or returned_digest != expected_digest:
+                    return OpaDecision(
+                        request_id=req_id, allow=False,
+                        reason_code="OPA_BOUND_DIGEST_MISMATCH",
+                        reasons=(f"expected={expected_digest}, got={returned_digest}",),
+                        policy_version=pol_ver or self.policy_version,
+                        latency_ms=latency_ms, raw_output=value,
+                        action=bound_action, target=bound_target, tier=bound_tier,
+                        bound_request_id=returned_req_id,
+                        bound_request_digest=str(returned_digest) if returned_digest is not None else None,
+                    )
+                if pol_ver != self.policy_version:
+                    return OpaDecision(
+                        request_id=req_id, allow=False,
+                        reason_code="OPA_POLICY_VERSION_MISMATCH",
+                        reasons=(f"expected={self.policy_version}, got={pol_ver}",),
+                        policy_version=pol_ver,
+                        latency_ms=latency_ms, raw_output=value,
+                        action=bound_action, target=bound_target, tier=bound_tier,
+                        bound_request_id=returned_req_id,
+                        bound_request_digest=returned_digest,
+                    )
+            pol_ver = pol_ver or self.policy_version
         except Exception as exc:  # noqa: BLE001
             return OpaDecision(
                 request_id=req_id,
@@ -179,6 +222,8 @@ class OpaPolicyAdapter:
             action=bound_action,
             target=bound_target,
             tier=bound_tier,
+            bound_request_id=str(returned_req_id) if returned_req_id is not None else None,
+            bound_request_digest=str(returned_digest) if returned_digest is not None else None,
         )
 
     def run_policy_tests(self, policies_dir: Path) -> subprocess.CompletedProcess[str]:

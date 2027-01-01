@@ -59,6 +59,9 @@ def _cmd_run_all(args: argparse.Namespace) -> int:
     from dtsec.config import load_experiment_config
     cfg = load_experiment_config(args.config)
     pv = cfg.get("project", {}).get("pipeline_version")
+    if pv == "v2_1_1":
+        from dtsec.v2_1_1.orchestrator_v2_1_1 import run_v2_1_1_pipeline
+        return run_v2_1_1_pipeline(args.config)
     if pv == "v2_1":
         from dtsec.v2_1.orchestrator_v2_1 import run_v2_1_pipeline
         run_v2_1_pipeline(args.config)

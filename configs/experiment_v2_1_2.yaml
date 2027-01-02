@@ -1,0 +1,120 @@
+project:
+  name: "Trustworthy Industrial Digital Twins — Experiment V2.1.2"
+  package: "dtsec"
+  version: "0.2.1.2"
+  pipeline_version: "v2_1_2"
+  execution_mode: "offline_software_in_the_loop"
+  seed: 20270301
+
+paths:
+  # Read-only immutable inputs & preserved prior archives
+  data_raw: "data/raw"
+  data_metadata: "data/metadata"
+  data_processed: "data/processed"
+  v1_baseline_dir: "artifacts/baseline_20270101/final_end_to_end_run"
+  v2_baseline_dir: "artifacts/experiment_v2"
+  v2_1_baseline_dir: "artifacts/experiment_v2_1"
+  # Strictly isolated V2.1.1 output namespace
+  v2_1_2_root: "artifacts/experiment_v2_1_2"
+  artifacts_metrics: "artifacts/experiment_v2_1_2/metrics"
+  artifacts_figures: "artifacts/experiment_v2_1_2/figures"
+  artifacts_logs: "artifacts/experiment_v2_1_2/logs"
+  artifacts_reports: "artifacts/experiment_v2_1_2/reports"
+  artifacts_manifests: "artifacts/experiment_v2_1_2/manifests"
+  artifacts_synthetic: "artifacts/experiment_v2_1_2/synthetic_data"
+  artifacts_snapshots: "artifacts/experiment_v2_1_2/snapshots"
+  policies_dir: "policies"
+  opa_bin: "tools/opa.exe"
+
+dataset:
+  name: "BATADAL C-Town"
+  official_page: "https://www.batadal.net/data.html"
+  files:
+    train1: "BATADAL_dataset03.csv"
+    train2: "BATADAL_dataset04.csv"
+    test_zip: "BATADAL_test_dataset.zip"
+    inp_model: "CTOWN.INP"
+    schedule_train2_img: "Attacks_TrainingDataset2.png"
+    schedule_test_img: "Attacks_TestDataset.png"
+  timestamp_col: "DATETIME"
+  label_col: "ATT_FLAG"
+  test_schedule_json: "data/metadata/test_attack_schedule.json"
+  dataset_manifest_json: "data/metadata/dataset_manifest.json"
+
+stage1_v2_1_1:
+  episodes_per_condition: 20
+  seed: 20270311
+
+stage2_v2_1_1:
+  fit_fraction: 0.60
+  calibration_fraction: 0.20
+  donor_fraction: 0.20
+  calibration_quantiles: [0.95, 0.975, 0.99, 0.995]
+  default_quantile: 0.99
+  alert_merge_gap_samples: 1
+  # Predeclared operational alert parameters (frozen independently of test outcomes;
+  # k=1,2,3 reported as full sensitivity, NOT tuned on held-out test set)
+  predeclared_persistence_k: 2
+  persistence_k_values: [1, 2, 3]
+  cooldown_hours: 3
+  m1:
+    mad_eps: 1.0e-6
+    scale_factor: 1.4826
+  m2:
+    n_estimators: 200
+    max_samples: "auto"
+    contamination: "auto"
+    seeds: [42, 43, 44, 45, 46]
+    downstream_representative_seed: 42
+  m3_temporal_fallback:
+    enabled: true
+    method: "lag1_3_ridge_residual"
+    alpha: 1.0
+    lags: [1, 2, 3]
+  drift:
+    psi_bins: 10
+    psi_discrete_max_unique: 10
+    psi_warn_threshold: 0.10
+    psi_alert_threshold: 0.25
+    ks_alpha: 0.01
+  synthetic_stress:
+    n_blocks: 30
+    block_length_hours: 48
+    seed: 20270322
+
+stage3_v2_1_1:
+  message_ttl_seconds: 300
+  seed: 20270333
+
+stage4_v2_1_2:
+  policy_file: "policies/response_v2_1_2.rego"
+  policy_version: "2.1.2"
+  timeout_seconds: 5.0
+  environment: "SIMULATION_ONLY"
+
+stage5_v2_1_2:
+  level_tolerance_m: 0.05
+  receipt_ttl_seconds: 90
+
+stage4_v2_1_1:
+  policy_file: "policies/response_v2_1_1.rego"
+  policy_version: "2.1.1"
+  timeout_seconds: 5.0
+  supervisory_latency_budget_ms: 100.0
+  latency_warmup_reps: 10
+  latency_measured_reps: 100
+  opa_server_port: 18182
+  safety_envelope:
+    horizon_steps: 5
+    dt_hours: 1.0
+    monitor_timeout_ms: 50.0
+    min_level_m: 0.20
+    max_level_m: 6.00
+    max_disturbance_m: 0.25
+    max_model_mismatch_m: 0.15
+    max_sensor_disagreement_m: 0.40
+
+stage5_v2_1_1:
+  trials_per_condition: 30
+  seed: 20270355
+  level_tolerance_m: 0.05
